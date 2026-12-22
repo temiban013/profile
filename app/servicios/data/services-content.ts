@@ -193,7 +193,7 @@ export const servicesContentES: ServicesContent = {
         id: "maintenance",
         question: "¿Qué incluye el mantenimiento?",
         answer:
-          "Actualizaciones de seguridad, copias de seguridad, monitoreo de tiempo de actividad, y soporte técnico.",
+          "Actualizaciones de seguridad, copias de seguridad, monitoreo de tiempo de actividad, y soporte técnico. Cada entrega incluye 30 días de garantía: cualquier defecto que aparezca en ese período se corrige sin costo.",
       },
       {
         id: "mobile",
@@ -408,7 +408,7 @@ export const servicesContentEN: ServicesContent = {
         id: "maintenance",
         question: "What does maintenance include?",
         answer:
-          "Security updates, backups, uptime monitoring, and technical support.",
+          "Security updates, backups, uptime monitoring, and technical support. Every delivery includes a 30-day warranty: any defect that appears in that period is fixed at no cost.",
       },
       {
         id: "mobile",
