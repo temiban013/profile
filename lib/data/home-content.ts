@@ -153,7 +153,7 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
           description:
             "Menús digitales para food trucks y kioscos de Puerto Rico, con códigos QR y pedidos en tiempo real.",
           imageAlt:
-            "Página de inicio de dinamico.menu, con el titular «Tu menú digital para el chinchorreo»",
+            "Página de inicio de dinamico.menu, con el titular «El menú de tu kiosko, en QR. Sin comisiones.»",
         },
         {
           id: "gespervis-school",
@@ -204,7 +204,7 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
         },
       ],
       closing:
-        "Cada cifra de este sitio tiene un registro que la respalda. Si no hay registro, la cifra no se publica.",
+        "Cada cifra de esta página tiene un registro que la respalda.",
     },
     founder: {
       eyebrow: "Quién está detrás",
@@ -317,7 +317,7 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
           description:
             "Digital menus for Puerto Rico's food trucks and kioscos, with QR codes and real-time orders.",
           imageAlt:
-            "Home page of dinamico.menu, with the Spanish headline “Tu menú digital para el chinchorreo”",
+            "Home page of dinamico.menu, with the Spanish headline “El menú de tu kiosko, en QR. Sin comisiones.”",
         },
         {
           id: "gespervis-school",
@@ -368,7 +368,7 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
         },
       ],
       closing:
-        "Every figure on this site has a record behind it. If there is no record, the figure is not published.",
+        "Every figure on this page has a record behind it.",
     },
     founder: {
       eyebrow: "Who is behind it",

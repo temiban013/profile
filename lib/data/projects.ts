@@ -59,7 +59,7 @@ export const projectData: Record<"en" | "es", Project[]> = {
       titulo: "Dinamico.menu",
       descripcion:
         "Multi-tenant SaaS platform for Puerto Rico's food trucks and kioscos—Nitaíno Digital's own product. Features subdomain-routed customer menus with 13 templates across 3 tiers, real-time order management, QR codes, Stripe subscription billing, and row-level-security multi-tenancy on Supabase. Built as a Turborepo monorepo with four applications (menu, admin, landing, platform) using AI-assisted agentic development.",
-      imagen: "/dinamico-preview.webp",
+      imagen: "/dinamico-preview-2026-12.webp",
       tecnologias: [
         "Next.js 16",
         "React 19",
@@ -304,7 +304,7 @@ export const projectData: Record<"en" | "es", Project[]> = {
       titulo: "Dinamico.menu",
       descripcion:
         "Plataforma SaaS multi-tenant para food trucks y kioscos de Puerto Rico—producto propio de Nitaíno Digital. Incluye menús de clientes por subdominio con 13 plantillas en 3 niveles, gestión de pedidos en tiempo real, códigos QR, facturación por suscripción con Stripe y multi-tenancy con seguridad a nivel de fila (RLS) en Supabase. Construido como monorepo Turborepo con cuatro aplicaciones (menu, admin, landing, platform) usando desarrollo agéntico asistido por IA.",
-      imagen: "/dinamico-preview.webp",
+      imagen: "/dinamico-preview-2026-12.webp",
       tecnologias: [
         "Next.js 16",
         "React 19",
