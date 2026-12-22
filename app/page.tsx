@@ -1,56 +1,48 @@
 // app/page.tsx
-import dynamic from "next/dynamic";
 import Hero from "@/components/hero";
+import ServicesTeaser, { type HomePrices } from "@/components/services-teaser";
+import Projects from "@/components/projects";
+import HowWeWork from "@/components/how-we-work";
+import Founder from "@/components/founder";
+import BlogTeaser, { type TeaserPost } from "@/components/blog-teaser";
+import Contact from "@/components/contact";
 import { StructuredData } from "@/components/seo/structured-data";
+import { getAllPosts } from "@/lib/blog/content";
+import { homeContent } from "@/lib/data/home-content";
+import type { LanguageKey } from "@/lib/i18n";
+import { servicesContentES } from "./servicios/data/services-content";
 
-// Below-fold sections: code-split, load on demand
-const ServicesTeaser = dynamic(() => import("@/components/services-teaser"), {
-  loading: () => <SectionSkeleton height="h-64" />,
-});
-const About = dynamic(() => import("@/components/about"), {
-  loading: () => <SectionSkeleton height="h-96" />,
-});
-const Experience = dynamic(() => import("@/components/experience"), {
-  loading: () => <SectionSkeleton height="h-96" />,
-});
-const Projects = dynamic(() => import("@/components/projects"), {
-  loading: () => <SectionSkeleton height="h-64" />,
-});
-const Contact = dynamic(() => import("@/components/contact"), {
-  loading: () => <SectionSkeleton height="h-48" />,
-});
+function fixedPrice(offeringId: string): number {
+  const offering = servicesContentES.services.offerings.find(
+    ({ id }) => id === offeringId
+  );
+  if (typeof offering?.price !== "number") {
+    throw new Error(`No fixed price for offering "${offeringId}"`);
+  }
+  return offering.price;
+}
 
-function SectionSkeleton({ height = "h-64" }: { height?: string }) {
-  return <div className={`${height} w-full animate-pulse bg-muted/20 rounded-lg`} />;
+const prices: HomePrices = {
+  menu: fixedPrice("digital-menu"),
+  website: fixedPrice("professional-website"),
+  store: fixedPrice("ecommerce"),
+};
+
+// getAllPosts() leaves drafts out and sorts newest first
+function newestPost(locale: LanguageKey): TeaserPost | null {
+  const [post] = getAllPosts({ locale, limit: 1 });
+  return post ? { title: post.title, slug: post.slug, date: post.date } : null;
 }
 
 export default function Home() {
-  // Comprehensive PersonSchema for maximum employer discovery
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": "https://www.nitainodigital.com#person",
     name: "Mario Rafael Ayala",
     alternateName: "Mario R. Ayala",
-    description: "Founder of Nitaíno Digital. Full-Stack AI Engineer with 25+ years enterprise experience. Architected multi-agent orchestration system with Claude Code managing 7 concurrent projects. Expert in AI agent development, Next.js, TypeScript, .NET Core with teaching experience across diverse learners. US Navy veteran.",
+    description: "Founder of Nitaíno Digital. Software engineer with 25+ years of experience, including Disney Parks and Office Depot. US Navy veteran.",
     jobTitle: "Founder & Full-Stack AI Engineer",
-    hasOccupation: {
-      "@type": "Occupation",
-      name: "Full-Stack AI Engineer",
-      occupationLocation: {
-        "@type": "Place",
-        name: "Puerto Rico"
-      },
-      skills: [
-        "AI Agent Development", "Multi-Agent Orchestration", "Claude Code", "LLM Integration",
-        "Next.js", "TypeScript", "React", "JavaScript", "Node.js",
-        ".NET Core", "C#", "SQL Server", "PostgreSQL", "Enterprise Architecture",
-        "Digital Transformation", "Systems Integration", "Cloud Computing",
-        "Full Stack Development", "Agentic AI", "Educational Technology"
-      ],
-      experienceRequirements: "25+ years",
-      qualifications: "Master's Computer Science - Magna Cum Laude"
-    },
     url: "https://www.nitainodigital.com",
     image: "https://www.nitainodigital.com/mra-profile.jpg",
     telephone: "+1-787-458-5702",
@@ -91,33 +83,6 @@ export default function Home() {
         educationalLevel: "Graduate"
       }
     ],
-    knowsAbout: [
-      "AI-Assisted Development", "Multi-Agent Orchestration", "Claude Code",
-      "Software Engineering", "Enterprise Architecture", "Next.js Development",
-      "TypeScript Programming", "React Development", "JavaScript Programming",
-      "Full Stack Development", "Database Architecture", "Cloud Computing",
-      "Digital Transformation", "Systems Integration", "Performance Optimization",
-      "Educational Technology", "Curriculum Development", "Blockchain Development",
-      "Smart Contracts", "Solidity", "Team Leadership", "Software Project Management",
-      "Microsoft .NET", "SQL Server", "PostgreSQL", "Node.js", "Web Applications"
-    ],
-    memberOf: [
-      {
-        "@type": "Organization",
-        name: "Disney Parks Engineering Alumni"
-      },
-      {
-        "@type": "Organization",
-        name: "Puerto Rico Technology Community"
-      }
-    ],
-    seeks: {
-      "@type": "Demand",
-      name: "AI Engineering & Technology Consulting",
-      description: "Providing AI engineering, multi-agent orchestration, full-stack development, digital transformation services, and educational technology solutions"
-    },
-    workLocation: "Remote",
-    availableLanguage: ["English", "Spanish"],
     sameAs: [
       "https://www.nitainodigital.com",
       "https://github.com/temiban013",
@@ -138,7 +103,7 @@ export default function Home() {
       "@id": "https://www.nitainodigital.com#person"
     },
     foundingDate: "2026-01",
-    description: "Puerto Rico–based digital studio for AI engineering, web development, video production, and training & education. Enterprise software consulting, digital transformation, e-commerce, AI-powered platforms, AI-assisted video production, and bilingual corporate and community training.",
+    description: homeContent.en.hero.lead,
     knowsAbout: [
       "AI Engineering", "Agentic Software Development", "Web Development",
       "E-Commerce", "SaaS Platforms", "Video Production",
@@ -186,81 +151,35 @@ export default function Home() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Nitaíno Digital — Mario Rafael Ayala",
+    name: "Nitaíno Digital",
     url: "https://www.nitainodigital.com",
-    description: "Nitaíno Digital, a Puerto Rico–based studio for AI engineering, web development, video production, and training—founded by Mario Rafael Ayala, Full-Stack AI Engineer with 25+ years of experience",
+    description: homeContent.en.hero.lead,
     author: {
       "@id": "https://www.nitainodigital.com#organization"
     },
     inLanguage: ["en", "es"],
   };
 
+  // Same names and descriptions as the visible "What we do" cards
+  const { pillars } = homeContent.en.services;
   const professionalServiceSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Nitaíno Digital — AI Engineering, Web, Video & Training",
-    description: "AI engineering, web development, video production, and training & education services from Puerto Rico",
+    name: "Nitaíno Digital",
+    description: homeContent.en.hero.lead,
     provider: {
       "@id": "https://www.nitainodigital.com#organization"
     },
-    serviceType: [
-      "AI Engineering",
-      "Web Development",
-      "E-Commerce Development",
-      "Video Production",
-      "Training & Education",
-      "Digital Transformation"
-    ],
-    areaServed: {
-      "@type": "Place",
-      name: "Global (Remote Work Available)"
-    },
+    serviceType: pillars.map(({ title }) => title),
+    areaServed: organizationSchema.areaServed,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Software Engineering Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Enterprise Software Development",
-            description: "Full-stack enterprise application development using modern technologies"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Technical Architecture Consulting",
-            description: "System architecture design and technology strategy consultation"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Digital Transformation Services",
-            description: "Legacy system modernization and digital transformation projects"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "AI-Assisted Video Production",
-            description: "From raw footage to published film: transcription, researched motion graphics, and programmatic editing"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Training & Education",
-            description: "Corporate accessibility training and bilingual community digital-literacy programs"
-          }
-        }
-      ]
-    }
+      name: homeContent.en.services.eyebrow,
+      itemListElement: pillars.map(({ title, description }) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: title, description },
+      })),
+    },
   };
 
   return (
@@ -270,12 +189,14 @@ export default function Home() {
       <StructuredData data={websiteSchema} />
       <StructuredData data={professionalServiceSchema} />
 
-      <div className="space-y-10 sm:space-y-16">
+      {/* Clears the 72 px fixed navbar */}
+      <div className="pt-18">
         <Hero />
-        <ServicesTeaser />
+        <ServicesTeaser prices={prices} />
         <Projects />
-        <About />
-        <Experience />
+        <HowWeWork />
+        <Founder />
+        <BlogTeaser posts={{ es: newestPost("es"), en: newestPost("en") }} />
         <Contact />
       </div>
     </>

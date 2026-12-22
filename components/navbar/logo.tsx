@@ -4,70 +4,47 @@ import { cn } from "@/lib/utils";
 import type { JSX } from "react";
 
 interface LogoProps {
-  variant?: "header" | "mobile" | "footer";
+  variant?: "header" | "footer";
   className?: string;
 }
 
-// Source asset is the Nitaíno Digital lockup at 741x252 (public/nitaino-logo.png,
-// transparent background). Intrinsic width/height props MUST keep that exact
-// ratio to satisfy Next.js Image's aspect-ratio contract; `h-X w-auto` lets
-// height drive rendered size while width follows the intrinsic ratio.
-const LOGO_INTRINSIC = { width: 741, height: 252 } as const;
+// public/nitaino-logo.png is rendered at this size from the vector master
+// (scripts/brand/build-icons.cjs). width/height MUST keep that exact ratio.
+const LOGO_INTRINSIC = { width: 1600, height: 644 } as const;
 
-const LOGO_CONFIG = {
-  header: { imageClasses: "h-10 w-auto object-contain" },
-  mobile: { imageClasses: "h-8 w-auto object-contain" },
-  footer: { imageClasses: "h-6 w-auto object-contain" },
-} as const;
-
-export const Logo = ({
-  variant = "header",
-  className,
-}: LogoProps): JSX.Element => {
-  const config = LOGO_CONFIG[variant];
-
-  // Mobile variant sits inside the navbar bar — no outer container chrome.
-  if (variant === "mobile") {
+/**
+ * - header: the emblem plus the name as real text. The full logo needs at
+ *   least 240 px of width to stay readable, which a navbar cannot give it.
+ * - footer: the full logo, 264 px wide.
+ */
+export const Logo = ({ variant = "header", className }: LogoProps): JSX.Element => {
+  if (variant === "footer") {
     return (
       <Image
         src="/nitaino-logo.png"
         alt="Nitaíno Digital"
         width={LOGO_INTRINSIC.width}
         height={LOGO_INTRINSIC.height}
-        className={cn(
-          config.imageClasses,
-          "transition-opacity duration-200 hover:opacity-90",
-          className
-        )}
-        priority={false}
+        sizes="264px"
+        className={cn("h-auto w-[264px]", className)}
       />
     );
   }
 
-  // Header and footer variants keep the rounded-pill chrome around the mark.
   return (
-    <div
-      className={cn(
-        "h-16 transition-all duration-500 ease-out",
-        "rounded-full border dark:border-slate-700/70",
-        "bg-background/95 backdrop-blur-lg",
-        "border-border/50 professional-shadow",
-        "flex items-center justify-center px-4",
-        variant === "footer" && "h-12",
-        className
-      )}
-    >
+    <span className={cn("inline-flex items-center gap-2.5 sm:gap-3", className)}>
       <Image
-        src="/nitaino-logo.png"
-        alt="Nitaíno Digital"
-        width={LOGO_INTRINSIC.width}
-        height={LOGO_INTRINSIC.height}
-        className={cn(
-          config.imageClasses,
-          "transition-opacity duration-200 hover:opacity-90"
-        )}
-        priority={variant === "header"}
+        src="/nitaino-mark.svg"
+        alt=""
+        width={44}
+        height={44}
+        unoptimized
+        priority
+        className="size-10 sm:size-11"
       />
-    </div>
+      <span className="text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap text-brand-navy sm:text-[19px]">
+        Nitaíno Digital
+      </span>
+    </span>
   );
 };

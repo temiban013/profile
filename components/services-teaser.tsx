@@ -1,101 +1,76 @@
 "use client";
 
 import Link from "next/link";
-import { Bot, Globe, Clapperboard, GraduationCap } from "lucide-react";
+import { Bot, Clapperboard, Globe, GraduationCap } from "lucide-react";
+import { homeContent } from "@/lib/data/home-content";
 import { useLanguage } from "@/lib/contexts/language-context";
+import { cn } from "@/lib/utils";
+import { brand } from "@/components/home/styles";
 
-const pillars = {
-  en: [
-    {
-      icon: Bot,
-      title: "AI Engineering",
-      description:
-        "AI-powered features and agentic development—from vision-based validators to orchestrated multi-agent delivery.",
-    },
-    {
-      icon: Globe,
-      title: "Web Development",
-      description:
-        "High-performance platforms, e-commerce, and SaaS built with Next.js, TypeScript, and enterprise discipline.",
-    },
-    {
-      icon: Clapperboard,
-      title: "Video Production",
-      description:
-        "AI-assisted video pipeline: transcription, researched graphics, and programmatic editing—from raw footage to published film.",
-    },
-    {
-      icon: GraduationCap,
-      title: "Training & Education",
-      description:
-        "Corporate accessibility training and community digital-literacy programs, delivered bilingually.",
-    },
-  ],
-  es: [
-    {
-      icon: Bot,
-      title: "Ingeniería de IA",
-      description:
-        "Funciones impulsadas por IA y desarrollo agéntico—desde validadores por visión hasta entregas orquestadas multi-agente.",
-    },
-    {
-      icon: Globe,
-      title: "Desarrollo Web",
-      description:
-        "Plataformas de alto rendimiento, e-commerce y SaaS construidos con Next.js, TypeScript y disciplina empresarial.",
-    },
-    {
-      icon: Clapperboard,
-      title: "Producción de Video",
-      description:
-        "Pipeline de video asistido por IA: transcripción, gráficos investigados y edición programática—de material crudo a película publicada.",
-    },
-    {
-      icon: GraduationCap,
-      title: "Adiestramiento y Educación",
-      description:
-        "Adiestramiento corporativo en accesibilidad y programas comunitarios de alfabetización digital, en español e inglés.",
-    },
-  ],
-} as const;
+const ICONS = [Bot, Globe, Clapperboard, GraduationCap];
 
-const ServicesTeaser = () => {
+export interface HomePrices {
+  menu: number;
+  website: number;
+  store: number;
+}
+
+const usd = (price: number) => `$${price.toLocaleString("en-US")}`;
+
+/** `prices` comes from app/servicios/data/services-content.ts via app/page.tsx */
+const ServicesTeaser = ({ prices }: { prices: HomePrices }) => {
   const { language } = useLanguage();
-  const items = pillars[language];
+  const { services } = homeContent[language];
+  const priceItems = [
+    { label: services.priceLabels.menu, value: usd(prices.menu) },
+    { label: services.priceLabels.website, value: usd(prices.website) },
+    { label: services.priceLabels.store, value: usd(prices.store) },
+    { label: services.quoteLabel, value: services.quoteValue },
+  ];
 
   return (
-    <section id="que-hacemos" className="px-6 scroll-mt-24">
-      <div className="max-w-screen-lg mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center tracking-tight">
-          {language === "en" ? "What We Do" : "Lo Que Hacemos"}
-        </h2>
-        <p className="mt-3 text-center text-muted-foreground max-w-2xl mx-auto">
-          {language === "en"
-            ? "Four pillars, one studio—engineering, web, video, and training under the Nitaíno Digital roof."
-            : "Cuatro pilares, un estudio—ingeniería, web, video y adiestramiento bajo el techo de Nitaíno Digital."}
-        </p>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="rounded-xl border border-border bg-muted/30 p-6 transition-all duration-300 hover:border-primary/40 hover:shadow-md"
-            >
-              <Icon className="h-8 w-8 text-primary" aria-hidden="true" />
-              <h3 className="mt-4 font-semibold">{title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                {description}
-              </p>
-            </div>
-          ))}
+    <section
+      id="que-hacemos"
+      className="scroll-mt-18 border-y border-brand-line bg-brand-ground"
+    >
+      <div className={cn(brand.container, "flex flex-col gap-10 py-16 md:py-20")}>
+        <div className="flex max-w-[40em] flex-col gap-3">
+          <p className={brand.eyebrow}>{services.eyebrow}</p>
+          <h2 className={brand.h2}>{services.title}</h2>
         </div>
-        <div className="mt-8 text-center">
-          <Link
-            href={language === "en" ? "/services" : "/servicios"}
-            className="text-primary font-medium hover:underline"
-          >
-            {language === "en"
-              ? "Explore services and pricing →"
-              : "Explora servicios y precios →"}
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.pillars.map(({ title, description }, index) => {
+            const Icon = ICONS[index];
+            return (
+              <div
+                key={title}
+                className="flex flex-col gap-3 rounded-2xl border border-brand-line bg-white p-7"
+              >
+                <Icon
+                  className="size-8 text-brand-blue"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+                <h3 className="text-[19px] font-semibold text-brand-navy">{title}</h3>
+                <p className="text-[15px] leading-relaxed text-brand-muted">
+                  {description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-2xl border border-brand-line bg-white px-7 py-5">
+          <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[15px] text-brand-muted">
+            {priceItems.map(({ label, value }) => (
+              <li key={label}>
+                {label} <strong className="text-brand-navy">{value}</strong>
+              </li>
+            ))}
+          </ul>
+          <Link href="/servicios" className={cn(brand.link, "text-[15px]")}>
+            {services.link}
           </Link>
         </div>
       </div>

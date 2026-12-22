@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = `${process.env.NEXT_PUBLIC_BASE_URL || "https://www.nitainodigital.com"}`;
 
   // Main site pages (hash fragments excluded - search engines ignore them)
-  const routes = ["", "/resume", "/servicios", "/services", "/casos-de-exito/papamin"];
+  const routes = ["", "/servicios", "/services", "/casos-de-exito/papamin"];
 
   // Generate sitemap entries for each route
   const routeEntries = routes.map((route) => ({
@@ -17,22 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1 : 0.8,
   }));
-
-  // Add resume PDFs for employer discovery and search indexing
-  const resumeEntries = [
-    {
-      url: `${baseUrl}/Mario-R-Ayala-Resume-EN.pdf`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.9, // High priority for resume
-    },
-    {
-      url: `${baseUrl}/Mario-R-Ayala-Resume-ES.pdf`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.9, // High priority for resume
-    },
-  ];
 
   // Legal pages — low change frequency, but must be discoverable by crawlers
   // and by anyone verifying the business (WP-4). Only the Spanish canonicals
@@ -112,7 +96,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Combine all entries
   return [
     ...routeEntries,
-    ...resumeEntries,
     ...legalEntries,
     blogMainEntry,
     ...subjectEntries,

@@ -23,7 +23,6 @@ export type TranslationLabels = {
   innovativeTech: string;
   viewSite: string;
   viewCode: string;
-  downloadResume: string;
   githubProjects: string;
   myTools: string;
   inSummary: string;
@@ -86,7 +85,6 @@ export const translations: Record<LanguageKey, TranslationLabels> = {
       "Innovative technological solutions I have developed and implemented",
     viewSite: "View Site",
     viewCode: "View Code",
-    downloadResume: "Download Resume",
     githubProjects: "GitHub Projects",
     myTools: "My Tools",
     inSummary: "In summary...",
@@ -148,7 +146,6 @@ export const translations: Record<LanguageKey, TranslationLabels> = {
       "Soluciones tecnológicas innovadoras que he desarrollado e implementado",
     viewSite: "Ver Sitio",
     viewCode: "Ver Código",
-    downloadResume: "Descarga CV",
     githubProjects: "Proyectos en Github",
     myTools: "Mis herramientas",
     inSummary: "En resumen...",

@@ -99,7 +99,7 @@ export const siteMetadata: Record<LanguageKey, Metadata> = {
       type: "website",
       title: "Nitaíno Digital — AI Engineering, Web & Video | Mario Rafael Ayala",
       description:
-        "Puerto Rico–based studio for AI engineering, web development, video production, and training. Founded by Mario Rafael Ayala (25+ years, Disney Parks, Office Depot). Case studies: Gespervis ASL platform, Berríos accessibility pilot, Pabellón digital museum, Café Papamín e-commerce. Available for remote work, consulting & training.",
+        "Puerto Rico–based studio for AI engineering, web development, video production, and training. Founded by Mario Rafael Ayala (25+ years, Disney Parks, Office Depot). Case studies: Gespervis sign-language education platform, Pabellón digital museum, Café Papamín e-commerce. Available for remote work, consulting & training.",
       locale: "en-US",
       images: "https://www.nitainodigital.com/og-nitaino.png",
     },
@@ -206,7 +206,7 @@ export const siteMetadata: Record<LanguageKey, Metadata> = {
       type: "website",
       title: "Nitaíno Digital — Ingeniería de IA, Web y Video | Mario Rafael Ayala",
       description:
-        "Estudio con base en Puerto Rico de ingeniería de IA, desarrollo web, producción de video y adiestramiento. Fundado por Mario Rafael Ayala (25+ años, Disney Parks, Office Depot). Casos de estudio: plataforma ASL Gespervis, piloto de accesibilidad Berríos, museo digital del Pabellón, e-commerce Café Papamín. Disponible para trabajo remoto, consultoría y capacitación.",
+        "Estudio con base en Puerto Rico de ingeniería de IA, desarrollo web, producción de video y adiestramiento. Fundado por Mario Rafael Ayala (25+ años, Disney Parks, Office Depot). Casos de estudio: plataforma de educación en lenguaje de señas Gespervis, museo digital del Pabellón, e-commerce Café Papamín. Disponible para trabajo remoto, consultoría y capacitación.",
       locale: "es-PR",
       images: "https://www.nitainodigital.com/og-nitaino.png",
     },

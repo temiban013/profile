@@ -152,6 +152,17 @@
 }
 
 :root {
+  /* Brand palette of the 2026-12-02 logo. Used by the home page, the navbar
+     and the footer; light mode only. Never put blue text on the tint
+     (4.33:1): text on the tint is navy. */
+  --brand-navy: #183673;
+  --brand-blue: #286ce0;
+  --brand-cyan: #53d5f6;
+  --brand-tint: #daf6fc;
+  --brand-ground: #f4fafd;
+  --brand-muted: #4a5876;
+  --brand-line: #dce6f2;
+
   /* Light mode - Professional Navy & Blue Palette */
   --background: oklch(0.99 0.005 200);
   --foreground: oklch(0.15 0.02 230);
@@ -277,6 +288,13 @@
 }
 
 @theme inline {
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-ground: var(--brand-ground);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-line: var(--brand-line);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

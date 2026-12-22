@@ -8,18 +8,18 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
+        // Every crawler may read the whole site, AI assistants included
         userAgent: "*",
-        // Explicitly allow PDFs for employer discovery
-        allow: ["/", "/*.pdf"],
+        allow: "/",
       },
       {
-        // Special rules for job search crawlers and recruiting bots
+        // Named so link previews keep working if the rule above ever narrows
         userAgent: ["LinkedInBot", "facebookexternalhit", "Twitterbot", "WhatsApp"],
-        allow: ["/", "/*.pdf"],
+        allow: "/",
       },
       {
         userAgent: "Claude-User",
-        allow: ["/", "/*.pdf"],
+        allow: "/",
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

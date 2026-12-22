@@ -20,16 +20,40 @@ test.describe("Navigation", () => {
     await expect(page.locator("article").first()).toBeVisible();
   });
 
-  test("resume page loads correctly", async ({ page }) => {
-    await page.goto("/resume");
-    await expect(page.locator("h1")).toBeVisible();
+  test("the retired resume URLs redirect to the founder block", async ({
+    request,
+  }) => {
+    for (const path of [
+      "/resume",
+      "/Mario-R-Ayala-Resume-EN.pdf",
+      "/Mario-R-Ayala-Resume-ES.pdf",
+    ]) {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status()).toBe(308);
+      expect(response.headers()["location"]).toBe("/#fundador");
+    }
+  });
+
+  test("homepage shows every section in order", async ({ page }) => {
+    await page.goto("/");
+    const ids = await page
+      .locator("main section[id]")
+      .evaluateAll((sections) => sections.map((section) => section.id));
+    expect(ids).toEqual([
+      "inicio",
+      "que-hacemos",
+      "casos-de-estudio",
+      "fundador",
+      "contacto",
+    ]);
+    await expect(page.locator("#casos-de-estudio article")).toHaveCount(5);
   });
 
   test("navigation between pages works", async ({ page }) => {
     await page.goto("/");
 
     // Navigate to blog via nav
-    const blogLink = page.locator('nav a[href="/blog"]');
+    const blogLink = page.locator('header nav a[href="/blog"]');
     if (await blogLink.isVisible()) {
       await blogLink.click();
       await expect(page).toHaveURL(/\/blog/);

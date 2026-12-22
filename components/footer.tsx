@@ -1,9 +1,8 @@
 // components/footer.tsx
 "use client";
 
-import Image from "next/image";
-import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import ExternalLink from "@/components/external-link";
 import {
   GithubLogo,
@@ -12,164 +11,163 @@ import {
   YoutubeLogo,
   WhatsappLogo,
 } from "./icons";
+import { homeContent } from "@/lib/data/home-content";
+import { CONTACT_CARD } from "@/lib/contact-card";
 import { useLanguage } from "@/lib/contexts/language-context";
 import { translations } from "@/lib/i18n";
 import { getFormattedSocialLinks } from "@/lib/social-links";
-import { NitainoCredit } from "./nitaino-credit";
-import { usePathname, useRouter } from "next/navigation";
 import { scrollToSection } from "@/lib/hooks/use-active-section";
+import { cn } from "@/lib/utils";
+import { brand } from "@/components/home/styles";
+import { Logo } from "./navbar/logo";
+import { NitainoCredit } from "./nitaino-credit";
+
+const footerLink = cn(
+  "inline-flex min-h-11 items-center text-[15px] text-brand-navy transition-colors duration-200 hover:text-brand-blue",
+  brand.focusRing
+);
+const smallLink = cn(
+  "inline-flex min-h-11 items-center text-brand-muted underline underline-offset-4 transition-colors duration-200 hover:text-brand-navy",
+  brand.focusRing
+);
+const socialLink = cn(
+  "inline-flex size-11 items-center justify-center rounded-full text-brand-muted transition-colors duration-200 hover:bg-brand-ground hover:text-brand-blue",
+  brand.focusRing
+);
 
 const Footer = () => {
   const { language } = useLanguage();
   const t = translations[language];
+  const { nav, footer } = homeContent[language];
   const socialLinks = getFormattedSocialLinks();
   const pathname = usePathname();
   const router = useRouter();
+  const { office } = CONTACT_CARD.phones;
 
   // Section links scroll hash-less (same behavior as the navbar)
   const handleSectionClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
+    sectionId: string
   ) => {
-    if (!href.startsWith("/#")) return;
     e.preventDefault();
-    const sectionId = href.slice(2);
-    if (pathname !== "/") {
-      router.push("/");
-    }
+    if (pathname !== "/") router.push("/");
     scrollToSection(sectionId);
   };
 
-  // Same labels and destinations as the top navbar (single source: lib/i18n.ts)
-  const footerLinks = [
-    { title: t.about, href: "/#fundador" },
-    { title: t.experience, href: "/#experiencia" },
-    { title: t.projects, href: "/#casos-de-estudio" },
-    { title: t.services, href: "/servicios" },
-    { title: t.blog, href: "/blog" },
-  ];
-
-  const currentLanguageData = footerLinks;
-
   return (
-    <footer className="mt-20 bg-muted/30">
-      <div className="max-w-screen-md mx-auto">
-        <div className="py-12 flex flex-col justify-start items-center">
-          {/* Enhanced Logo with Professional Styling */}
-          <div className="relative group">
-            <Image
-              src={"/nitaino-logo.png"}
-              alt="Nitaíno Digital"
-              width={741}
-              height={252}
-              className="h-16 w-auto object-contain transition-all duration-300 group-hover:scale-105"
-            />
+    <footer className="border-t border-brand-line bg-white">
+      <div className={cn(brand.container, "flex flex-col gap-9 pt-14 pb-8")}>
+        <div className="flex flex-wrap justify-between gap-x-16 gap-y-8">
+          <div className="flex flex-col gap-4">
+            <Logo variant="footer" />
+            <p className="max-w-[22em] text-[15px] leading-relaxed text-brand-muted">
+              {footer.tagline}
+            </p>
           </div>
-
-          {/* Navigation Links */}
-          <ul className="mt-8 flex items-center justify-center gap-x-6 gap-y-3 flex-wrap px-6">
-            {currentLanguageData.map(({ title, href }) => (
-              <li key={title}>
-                <Link
-                  href={href}
-                  onClick={(e) => handleSectionClick(e, href)}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-300 font-medium hover:underline underline-offset-4"
-                >
-                  {title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Legal links — reachable in one click from every page (WP-4) */}
-          <ul className="mt-4 flex items-center justify-center gap-x-6 gap-y-2 flex-wrap px-6">
-            <li>
-              <Link
-                href={language === "en" ? "/privacy" : "/privacidad"}
-                className="text-muted-foreground text-sm hover:text-primary transition-colors duration-300 hover:underline underline-offset-4"
-              >
-                {t.privacy}
+          <div className="flex flex-wrap gap-x-16 gap-y-6">
+            <nav aria-label={footer.site} className="flex flex-col items-start">
+              <Link href="/servicios" className={footerLink}>
+                {nav.services}
               </Link>
-            </li>
-            <li>
               <Link
-                href={language === "en" ? "/terms" : "/terminos"}
-                className="text-muted-foreground text-sm hover:text-primary transition-colors duration-300 hover:underline underline-offset-4"
+                href="/#casos-de-estudio"
+                onClick={(e) => handleSectionClick(e, "casos-de-estudio")}
+                className={footerLink}
               >
-                {t.terms}
+                {nav.caseStudies}
               </Link>
-            </li>
-          </ul>
+              <Link href="/blog" className={footerLink}>
+                {nav.blog}
+              </Link>
+            </nav>
+            <nav aria-label={footer.contact} className="flex flex-col items-start">
+              <a href={`tel:${office.e164}`} className={footerLink}>
+                {office.display}
+              </a>
+              <a href={`mailto:${CONTACT_CARD.email}`} className={footerLink}>
+                {CONTACT_CARD.email}
+              </a>
+              <ExternalLink href={CONTACT_CARD.linkedinUrl} className={footerLink}>
+                LinkedIn
+              </ExternalLink>
+            </nav>
+          </div>
         </div>
 
-        <Separator className="bg-border/50" />
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+          {/* Business identity block — indexable operational proof (WP-3) */}
+          <address className="text-sm leading-relaxed text-brand-muted not-italic">
+            Mario Rafael Ayala DBA Nitaíno Digital
+            <br />
+            Las Marías, PR 00670
+            <br />
+            {t.merchantRegistration}: 1641272-0011
+            <br />
+            <a href="tel:+17874585702" className={smallLink}>
+              +1 (787) 458-5702
+            </a>
+          </address>
 
-        <div className="py-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-x-2 gap-y-5 px-6 xl:px-0">
-          <div className="flex flex-col items-center sm:items-start gap-2 text-center sm:text-left">
-            <span className="text-muted-foreground text-sm">
-              &copy; {new Date().getFullYear()} Nitaíno Digital | Mario R. Ayala. {t.rightsreserved}
-              .
-            </span>
-
-            {/* Business identity block — indexable operational proof (WP-3) */}
-            <address className="text-muted-foreground text-sm not-italic leading-relaxed">
-              Mario Rafael Ayala DBA Nitaíno Digital
-              <br />
-              Las Marías, PR 00670
-              <br />
-              {t.merchantRegistration}: 1641272-0011
-              <br />
-              <Link
-                href="tel:+17874585702"
-                className="hover:text-primary transition-colors duration-300"
-              >
-                +1 (787) 458-5702
-              </Link>
-            </address>
-          </div>
-
-          {/* Enhanced Social Media Icons */}
-          <div className="flex items-center gap-4 text-muted-foreground">
+          <div className="-mx-3 flex items-center gap-1">
             <ExternalLink
               href={socialLinks.github}
               aria-label={t.githubaccount}
-              className="p-2 rounded-full hover:bg-primary/10 hover:text-primary transition-all duration-300 hover:scale-110"
+              className={socialLink}
             >
               <GithubLogo className="h-5 w-5" />
             </ExternalLink>
             <ExternalLink
               href={socialLinks.linkedin}
               aria-label={t.linkedinaccount}
-              className="p-2 rounded-full hover:bg-primary/10 hover:text-primary transition-all duration-300 hover:scale-110"
+              className={socialLink}
             >
               <LinkedInLogo className="h-5 w-5" />
             </ExternalLink>
             <Link
               href={socialLinks.gmail}
               aria-label={t.sendemail}
-              className="p-2 rounded-full hover:bg-primary/10 hover:text-primary transition-all duration-300 hover:scale-110"
+              className={socialLink}
             >
               <GmailLogo className="h-5 w-5" />
             </Link>
             <ExternalLink
               href={socialLinks.youtube}
               aria-label={t.youtubeaccount}
-              className="p-2 rounded-full hover:bg-primary/10 hover:text-primary transition-all duration-300 hover:scale-110"
+              className={socialLink}
             >
               <YoutubeLogo className="h-5 w-5" />
             </ExternalLink>
             <ExternalLink
               href={socialLinks.whatsapp}
               aria-label={t.whatsappaccount}
-              className="p-2 rounded-full hover:bg-primary/10 hover:text-primary transition-all duration-300 hover:scale-110"
+              className={socialLink}
             >
               <WhatsappLogo className="h-5 w-5" />
             </ExternalLink>
           </div>
         </div>
 
-        <NitainoCredit lang={language} />
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-brand-line pt-4 text-sm text-brand-muted">
+          <span>&copy; {new Date().getFullYear()} Nitaíno Digital</span>
+          {/* Legal links — reachable in one click from every page (WP-4) */}
+          <span className="flex gap-6">
+            <Link
+              href={language === "en" ? "/terms" : "/terminos"}
+              className={smallLink}
+            >
+              {t.terms}
+            </Link>
+            <Link
+              href={language === "en" ? "/privacy" : "/privacidad"}
+              className={smallLink}
+            >
+              {t.privacy}
+            </Link>
+          </span>
+        </div>
       </div>
+
+      <NitainoCredit lang={language} />
     </footer>
   );
 };

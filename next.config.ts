@@ -21,6 +21,14 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    // The résumé left the site on 2026-12-21 (decision D100).
+    return [
+      "/resume",
+      "/Mario-R-Ayala-Resume-EN.pdf",
+      "/Mario-R-Ayala-Resume-ES.pdf",
+    ].map((source) => ({ source, destination: "/#fundador", permanent: true }));
+  },
   async headers() {
     return [
       {
