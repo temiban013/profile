@@ -71,8 +71,8 @@ function ServiceCard({
       {/* Price Badge */}
       <div className="absolute -top-4 -right-4 bg-gradient-to-br from-teal-500 to-teal-400 text-white rounded-full px-4 py-2 shadow-lg font-bold">
         {service.price === "quote"
-          ? "Cotización"
-          : `$${service.price.toLocaleString()}`}
+          ? "Por cotización"
+          : `Desde $${service.price.toLocaleString("en-US")}`}
       </div>
 
       {/* Icon */}

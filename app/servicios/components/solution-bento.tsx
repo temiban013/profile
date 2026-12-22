@@ -55,7 +55,7 @@ export function SolutionBento() {
                 <span className="font-semibold text-sm">Google Local Pack</span>
               </div>
               <div className="text-sm text-white/80">
-                Aparece en los primeros 3 resultados con foto, reseñas, y ubicación
+                Tu negocio con foto, reseñas y ubicación en Google
               </div>
             </div>
           </motion.div>

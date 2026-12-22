@@ -11,21 +11,20 @@ import { getAllPosts } from "@/lib/blog/content";
 import { homeContent } from "@/lib/data/home-content";
 import type { LanguageKey } from "@/lib/i18n";
 import { servicesContentES } from "./servicios/data/services-content";
+import type { ServiceOffering } from "./servicios/types";
 
-function fixedPrice(offeringId: string): number {
+function startingPrice(offeringId: string): ServiceOffering["price"] {
   const offering = servicesContentES.services.offerings.find(
     ({ id }) => id === offeringId
   );
-  if (typeof offering?.price !== "number") {
-    throw new Error(`No fixed price for offering "${offeringId}"`);
-  }
+  if (!offering) throw new Error(`Unknown offering "${offeringId}"`);
   return offering.price;
 }
 
 const prices: HomePrices = {
-  menu: fixedPrice("digital-menu"),
-  website: fixedPrice("professional-website"),
-  store: fixedPrice("ecommerce"),
+  menu: startingPrice("digital-menu"),
+  website: startingPrice("professional-website"),
+  store: startingPrice("ecommerce"),
 };
 
 // getAllPosts() leaves drafts out and sorts newest first

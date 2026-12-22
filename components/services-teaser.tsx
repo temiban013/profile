@@ -6,25 +6,30 @@ import { homeContent } from "@/lib/data/home-content";
 import { useLanguage } from "@/lib/contexts/language-context";
 import { cn } from "@/lib/utils";
 import { brand } from "@/components/home/styles";
+import type { ServiceOffering } from "@/app/servicios/types";
 
 const ICONS = [Bot, Globe, Clapperboard, GraduationCap];
 
-export interface HomePrices {
-  menu: number;
-  website: number;
-  store: number;
-}
+type Price = ServiceOffering["price"];
 
-const usd = (price: number) => `$${price.toLocaleString("en-US")}`;
+export interface HomePrices {
+  menu: Price;
+  website: Price;
+  store: Price;
+}
 
 /** `prices` comes from app/servicios/data/services-content.ts via app/page.tsx */
 const ServicesTeaser = ({ prices }: { prices: HomePrices }) => {
   const { language } = useLanguage();
   const { services } = homeContent[language];
+  const show = (price: Price) =>
+    price === "quote"
+      ? services.quoteValue
+      : `${services.priceFrom} $${price.toLocaleString("en-US")}`;
   const priceItems = [
-    { label: services.priceLabels.menu, value: usd(prices.menu) },
-    { label: services.priceLabels.website, value: usd(prices.website) },
-    { label: services.priceLabels.store, value: usd(prices.store) },
+    { label: services.priceLabels.menu, value: show(prices.menu) },
+    { label: services.priceLabels.website, value: show(prices.website) },
+    { label: services.priceLabels.store, value: show(prices.store) },
     { label: services.quoteLabel, value: services.quoteValue },
   ];
 

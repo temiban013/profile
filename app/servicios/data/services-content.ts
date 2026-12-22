@@ -1,5 +1,19 @@
 import type { ServicesContent } from "../types";
 
+/**
+ * Starting price of each service in USD, or "quote". The /servicios cards, the
+ * home page strip and the structured data all read these (D102).
+ */
+const servicePrices = {
+  "professional-website": 2500,
+  ecommerce: "quote",
+  "digital-menu": 800,
+  "google-business": 500,
+  "video-production": "quote",
+  "training-education": "quote",
+  "ai-customer-service": "quote",
+} as const;
+
 export const servicesContentES: ServicesContent = {
   hero: {
     headline: "Tu Negocio Merece Más Que Solo una Página de Facebook",
@@ -41,7 +55,7 @@ export const servicesContentES: ServicesContent = {
         name: "Sitio Web Profesional",
         description:
           "Diseño personalizado que refleja tu marca. Mobile-responsive con SEO básico incluido.",
-        price: 2500,
+        price: servicePrices["professional-website"],
         features: [
           "Diseño personalizado",
           "Mobile-responsive",
@@ -55,7 +69,7 @@ export const servicesContentES: ServicesContent = {
         name: "Tienda E-Commerce",
         description:
           "Vende en línea 24/7 con procesamiento de pagos y gestión de inventario.",
-        price: 4500,
+        price: servicePrices.ecommerce,
         features: [
           "Vende 24/7 en línea",
           "Procesamiento de pagos (tarjeta y PayPal)",
@@ -69,7 +83,7 @@ export const servicesContentES: ServicesContent = {
         name: "Menú Digital & QR",
         description:
           "Menús digitales hermosos con actualizaciones fáciles y soporte multilingüe.",
-        price: 800,
+        price: servicePrices["digital-menu"],
         features: [
           "Menús digitales hermosos",
           "Actualizaciones fáciles",
@@ -83,7 +97,7 @@ export const servicesContentES: ServicesContent = {
         name: "Google Business Optimization",
         description:
           "Reclama y optimiza tu listado con gestión de fotos y estrategia de reseñas.",
-        price: 500,
+        price: servicePrices["google-business"],
         features: [
           "Reclamar y optimizar listado",
           "Optimización de fotos",
@@ -97,7 +111,7 @@ export const servicesContentES: ServicesContent = {
         name: "Producción de Video",
         description:
           "De material crudo a película publicada: transcripción con IA, gráficos investigados y edición programática.",
-        price: "quote",
+        price: servicePrices["video-production"],
         features: [
           "Transcripción automática (Whisper)",
           "Gráficos broadcast diseñados con IA",
@@ -111,7 +125,7 @@ export const servicesContentES: ServicesContent = {
         name: "Adiestramiento y Educación",
         description:
           "Programas corporativos de accesibilidad y alfabetización digital comunitaria, en español e inglés.",
-        price: "quote",
+        price: servicePrices["training-education"],
         features: [
           "Adiestramiento corporativo en accesibilidad",
           "Cursos de alfabetización digital (hasta 150 horas)",
@@ -125,7 +139,7 @@ export const servicesContentES: ServicesContent = {
         name: "IA para Servicio al Cliente",
         description:
           "Chatbots y automatización de soporte construidos a la medida de tu negocio.",
-        price: "quote",
+        price: servicePrices["ai-customer-service"],
         features: [
           "Chatbot bilingüe entrenado con tu contenido",
           "Automatización de preguntas frecuentes",
@@ -318,7 +332,7 @@ export const servicesContentEN: ServicesContent = {
         name: "Professional Website",
         description:
           "Custom design matching your brand. Mobile-responsive with basic SEO included.",
-        price: 2500,
+        price: servicePrices["professional-website"],
         features: [
           "Custom design",
           "Mobile-responsive",
@@ -332,7 +346,7 @@ export const servicesContentEN: ServicesContent = {
         name: "E-Commerce Store",
         description:
           "Sell online 24/7 with payment processing and inventory management.",
-        price: 4500,
+        price: servicePrices.ecommerce,
         features: [
           "Sell 24/7 online",
           "Payment processing (cards and PayPal)",
@@ -346,7 +360,7 @@ export const servicesContentEN: ServicesContent = {
         name: "Digital Menu & QR",
         description:
           "Beautiful digital menus with easy updates and multi-language support.",
-        price: 800,
+        price: servicePrices["digital-menu"],
         features: [
           "Beautiful digital menus",
           "Easy updates",
@@ -360,7 +374,7 @@ export const servicesContentEN: ServicesContent = {
         name: "Google Business Optimization",
         description:
           "Claim and optimize your listing with photo optimization and review strategy.",
-        price: 500,
+        price: servicePrices["google-business"],
         features: [
           "Claim & optimize listing",
           "Photo optimization",
@@ -374,7 +388,7 @@ export const servicesContentEN: ServicesContent = {
         name: "Video Production",
         description:
           "From raw footage to published film: AI transcription, researched graphics, and programmatic editing.",
-        price: "quote",
+        price: servicePrices["video-production"],
         features: [
           "Automatic transcription (Whisper)",
           "AI-designed broadcast graphics",
@@ -388,7 +402,7 @@ export const servicesContentEN: ServicesContent = {
         name: "Training & Education",
         description:
           "Corporate accessibility training and community digital-literacy programs, in Spanish and English.",
-        price: "quote",
+        price: servicePrices["training-education"],
         features: [
           "Corporate accessibility training",
           "Digital literacy courses (up to 150 hours)",
@@ -402,7 +416,7 @@ export const servicesContentEN: ServicesContent = {
         name: "AI for Customer Service",
         description:
           "Chatbots and support automation built custom for your business.",
-        price: "quote",
+        price: servicePrices["ai-customer-service"],
         features: [
           "Bilingual chatbot trained on your content",
           "FAQ automation",

@@ -39,21 +39,24 @@ const CONTENT = {
 } as const;
 
 // ──────────────────────────────────────────────
-// Inline SVG: traced three-polygon brand mark
-// (same shapes as public/nitaino-mark.svg — PTF-107)
+// Inline SVG: same shapes as public/nitaino-mark.svg
 // ──────────────────────────────────────────────
 
 function NitainoMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 512 512"
+      viewBox="43.37 7.53 1147.83 1147.83"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      <polygon points="36,255 409,106 257,466" fill="#53d5f6" />
-      <polygon points="101,106 254,255 101,404" fill="#183673" />
-      <polygon points="257,46 476,253 257,253" fill="#286ce0" />
+      <path
+        d="M1023.11,987.26 617.29,1155.36 211.47,987.26 43.37,581.44 211.47,175.62 617.29,7.53 1023.11,175.62 1191.20,581.44Z"
+        fill="#daf6fc"
+      />
+      <path d="M99.81,582.59 976.32,232.46 619.14,1078.42Z" fill="#53d5f6" />
+      <path d="M252.55,232.46 252.55,932.73 612.09,582.59Z" fill="#183673" />
+      <path d="M619.14,91.46 619.14,577.89 1133.77,577.89Z" fill="#286ce0" />
     </svg>
   );
 }

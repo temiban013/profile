@@ -77,11 +77,14 @@ export default function ServicesPage() {
       telephone: "+1-787-458-5702",
       areaServed: "PR",
     },
-    offers: {
-      "@type": "Offer",
-      price: service.price.toString(),
-      priceCurrency: "USD",
-    },
+    // Only a service whose card shows an amount carries an offer
+    ...(service.price !== "quote" && {
+      offers: {
+        "@type": "Offer",
+        price: service.price.toString(),
+        priceCurrency: "USD",
+      },
+    }),
   }));
 
   // FAQ Schema

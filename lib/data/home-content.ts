@@ -37,6 +37,8 @@ export interface HomeContent {
     title: string;
     pillars: { title: string; description: string }[];
     priceLabels: { menu: string; website: string; store: string };
+    /** Goes before every amount: prices are starting points (D102) */
+    priceFrom: string;
     quoteLabel: string;
     quoteValue: string;
     link: string;
@@ -54,7 +56,6 @@ export interface HomeContent {
     eyebrow: string;
     title: string;
     steps: { title: string; description: string }[];
-    closing: string;
   };
   founder: {
     eyebrow: string;
@@ -123,6 +124,7 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
         website: "Sitio web profesional",
         store: "Tienda e-commerce",
       },
+      priceFrom: "desde",
       quoteLabel: "Video y adiestramiento",
       quoteValue: "por cotización",
       link: "Ver servicios y precios →",
@@ -203,8 +205,6 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
             "Nada se publica sin pasar las pruebas, la compilación y la revisión de accesibilidad.",
         },
       ],
-      closing:
-        "Cada cifra de esta página tiene un registro que la respalda.",
     },
     founder: {
       eyebrow: "Quién está detrás",
@@ -287,6 +287,7 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
         website: "Professional website",
         store: "E-commerce store",
       },
+      priceFrom: "from",
       quoteLabel: "Video and training",
       quoteValue: "by quote",
       link: "See services and pricing →",
@@ -367,8 +368,6 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
             "Nothing is published until it passes the tests, the build and the accessibility review.",
         },
       ],
-      closing:
-        "Every figure on this page has a record behind it.",
     },
     founder: {
       eyebrow: "Who is behind it",

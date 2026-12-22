@@ -30,7 +30,6 @@ const HowWeWork = () => {
             </li>
           ))}
         </ol>
-        <p className="max-w-[44em] text-[17px] leading-relaxed">{how.closing}</p>
       </div>
     </section>
   );
