@@ -46,6 +46,11 @@ export function ServicesGrid() {
             />
           ))}
         </div>
+
+        {/* Payment plans */}
+        <p className="mt-12 text-center text-base sm:text-lg font-semibold text-ocean-900 max-w-2xl mx-auto">
+          {services.paymentNote}
+        </p>
       </div>
     </section>
   );

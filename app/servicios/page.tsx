@@ -5,7 +5,6 @@ import { ProblemSection } from "./components/problem-section";
 import { SolutionBento } from "./components/solution-bento";
 import { ServicesGrid } from "./components/services-grid";
 import { ComparisonTable } from "./components/comparison-table";
-import { PricingCards } from "./components/pricing-cards";
 import { ProcessTimeline } from "./components/process-timeline";
 import { ResultsSection } from "./components/results-section";
 import { FoodIndustrySection } from "./components/food-industry-section";
@@ -87,6 +86,13 @@ export default function ServicesPage() {
     }),
   }));
 
+  // Lowest starting price shown on the page, for the business's price range
+  const lowestPrice = Math.min(
+    ...servicesContentES.services.offerings.flatMap((service) =>
+      service.price === "quote" ? [] : [service.price]
+    )
+  );
+
   // FAQ Schema
   const faqSchema = servicesContentES.faq.items.map((item) => ({
     "@type": "Question",
@@ -116,17 +122,8 @@ export default function ServicesPage() {
       addressCountry: "US",
     },
     areaServed: "PR",
-    priceRange: "$500 - $8000",
+    priceRange: `Desde $${lowestPrice}`,
   };
-
-  // Pricing Schema
-  const pricingSchema = servicesContentES.pricing.tiers.map((tier) => ({
-    "@type": "Offer",
-    name: tier.name,
-    price: tier.price.toString(),
-    priceCurrency: "USD",
-    description: tier.features.join(", "),
-  }));
 
   return (
     <>
@@ -180,13 +177,6 @@ export default function ServicesPage() {
                   "@context": undefined,
                   url: `https://www.nitainodigital.com/servicios#service-${index}`,
                 })),
-                {
-                  "@type": "AggregateOffer",
-                  priceCurrency: "USD",
-                  lowPrice: "500",
-                  highPrice: "8000",
-                  offers: pricingSchema,
-                },
               ],
             }),
           }}
@@ -200,7 +190,6 @@ export default function ServicesPage() {
 
         {/* Phase 2 Components */}
         <ComparisonTable />
-        <PricingCards />
 
         {/* Phase 3 Components */}
         <ProcessTimeline />

@@ -12,15 +12,6 @@ export interface ServiceOffering {
   icon: string;
 }
 
-export interface PricingTier {
-  id: string;
-  name: string;
-  price: number;
-  popular?: boolean;
-  features: string[];
-  included: string[];
-}
-
 /** A factual project result in our own voice. Client quotes need a written record first. */
 export interface ProjectResult {
   id: string;
@@ -54,15 +45,12 @@ export interface ServicesContent {
   };
   services: {
     title: string;
+    /** Shown under the cards; the only place payment plans are mentioned */
+    paymentNote: string;
     offerings: ServiceOffering[];
   };
   comparison: {
     title: string;
-  };
-  pricing: {
-    title: string;
-    tiers: PricingTier[];
-    financing: string;
   };
   results: {
     title: string;

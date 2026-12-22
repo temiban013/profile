@@ -2,13 +2,13 @@ import type { ServicesContent } from "../types";
 
 /**
  * Starting price of each service in USD, or "quote". The /servicios cards, the
- * home page strip and the structured data all read these (D102).
+ * home page strip and the structured data all read these (D102). Amounts
+ * approved by Mario on 2026-12-22; there is no second price list.
  */
 const servicePrices = {
-  "professional-website": 2500,
-  ecommerce: "quote",
-  "digital-menu": 800,
-  "google-business": 500,
+  "professional-website": 1500,
+  ecommerce: 3500,
+  "digital-menu": 400,
   "video-production": "quote",
   "training-education": "quote",
   "ai-customer-service": "quote",
@@ -49,6 +49,8 @@ export const servicesContentES: ServicesContent = {
   },
   services: {
     title: "Soluciones Web Para Negocios Puertorriqueños",
+    paymentNote:
+      "Ofrecemos planes de pago flexibles para negocios locales. Pregunta por opciones de pago en cuotas.",
     offerings: [
       {
         id: "professional-website",
@@ -61,6 +63,7 @@ export const servicesContentES: ServicesContent = {
           "Mobile-responsive",
           "SEO básico incluido",
           "Asistencia con hosting",
+          "Perfil de negocio en Google incluido",
         ],
         icon: "globe",
       },
@@ -91,20 +94,6 @@ export const servicesContentES: ServicesContent = {
           "Analíticas de artículos populares",
         ],
         icon: "qr-code",
-      },
-      {
-        id: "google-business",
-        name: "Google Business Optimization",
-        description:
-          "Reclama y optimiza tu listado con gestión de fotos y estrategia de reseñas.",
-        price: servicePrices["google-business"],
-        features: [
-          "Reclamar y optimizar listado",
-          "Optimización de fotos",
-          "Estrategia de gestión de reseñas",
-          "Configuración de SEO local",
-        ],
-        icon: "map-pin",
       },
       {
         id: "video-production",
@@ -152,57 +141,6 @@ export const servicesContentES: ServicesContent = {
   },
   comparison: {
     title: "Por Qué Trabajar Directamente con un Desarrollador",
-  },
-  pricing: {
-    title: "Planes Diseñados para Negocios Locales",
-    tiers: [
-      {
-        id: "basic",
-        name: "Básico",
-        price: 2500,
-        features: ["5 páginas", "Diseño responsivo", "SEO básico", "1 mes de soporte"],
-        included: [
-          "Formulario de contacto",
-          "Google Maps integrado",
-          "Mobile-responsive",
-        ],
-      },
-      {
-        id: "professional",
-        name: "Profesional",
-        price: 5000,
-        popular: true,
-        features: [
-          "10 páginas",
-          "Todo en Básico +",
-          "Menú digital interactivo",
-          "3 meses de soporte",
-        ],
-        included: [
-          "Galería de fotos optimizada",
-          "Google Business setup",
-          "Integración redes sociales",
-          "Capacitación incluida",
-        ],
-      },
-      {
-        id: "ecommerce",
-        name: "E-Commerce",
-        price: 8000,
-        features: [
-          "Todo en Profesional +",
-          "Tienda en línea completa",
-          "Hasta 50 productos",
-          "6 meses de soporte",
-        ],
-        included: [
-          "Pagos con tarjeta y PayPal",
-          "Gestión de inventario",
-          "Envíos integrados",
-        ],
-      },
-    ],
-    financing: "Ofrecemos planes de pago flexibles para negocios locales",
   },
   results: {
     title: "Resultados de Nuestros Proyectos",
@@ -255,7 +193,7 @@ export const servicesContentES: ServicesContent = {
         id: "maintenance",
         question: "¿Qué incluye el mantenimiento?",
         answer:
-          "Actualizaciones de seguridad, copias de seguridad, monitoreo de tiempo de actividad, y soporte técnico. Los planes básicos incluyen 1 mes, Profesional 3 meses, E-Commerce 6 meses.",
+          "Actualizaciones de seguridad, copias de seguridad, monitoreo de tiempo de actividad, y soporte técnico.",
       },
       {
         id: "mobile",
@@ -267,7 +205,7 @@ export const servicesContentES: ServicesContent = {
         id: "google",
         question: "¿Aparecerá mi negocio en Google?",
         answer:
-          "Sí. Incluyo SEO básico en todos los planes. Para máxima visibilidad, recomiendo el servicio de Google Business Optimization ($500).",
+          "Sí. Cada sitio web incluye SEO básico y la configuración de tu perfil de negocio en Google.",
       },
       {
         id: "english",
@@ -326,6 +264,8 @@ export const servicesContentEN: ServicesContent = {
   },
   services: {
     title: "Web Solutions For Puerto Rico Businesses",
+    paymentNote:
+      "We offer flexible payment plans for local businesses. Ask about paying in installments.",
     offerings: [
       {
         id: "professional-website",
@@ -338,6 +278,7 @@ export const servicesContentEN: ServicesContent = {
           "Mobile-responsive",
           "Basic SEO included",
           "Hosting setup assistance",
+          "Google Business Profile included",
         ],
         icon: "globe",
       },
@@ -368,20 +309,6 @@ export const servicesContentEN: ServicesContent = {
           "Analytics on popular items",
         ],
         icon: "qr-code",
-      },
-      {
-        id: "google-business",
-        name: "Google Business Optimization",
-        description:
-          "Claim and optimize your listing with photo optimization and review strategy.",
-        price: servicePrices["google-business"],
-        features: [
-          "Claim & optimize listing",
-          "Photo optimization",
-          "Review management strategy",
-          "Local SEO setup",
-        ],
-        icon: "map-pin",
       },
       {
         id: "video-production",
@@ -429,57 +356,6 @@ export const servicesContentEN: ServicesContent = {
   },
   comparison: {
     title: "Why Work Directly with a Developer",
-  },
-  pricing: {
-    title: "Plans Designed for Local Businesses",
-    tiers: [
-      {
-        id: "basic",
-        name: "Basic",
-        price: 2500,
-        features: ["5 pages", "Responsive design", "Basic SEO", "1 month support"],
-        included: [
-          "Contact form",
-          "Google Maps integrated",
-          "Mobile-responsive",
-        ],
-      },
-      {
-        id: "professional",
-        name: "Professional",
-        price: 5000,
-        popular: true,
-        features: [
-          "10 pages",
-          "Everything in Basic +",
-          "Interactive digital menu",
-          "3 months support",
-        ],
-        included: [
-          "Optimized photo gallery",
-          "Google Business setup",
-          "Social media integration",
-          "Training included",
-        ],
-      },
-      {
-        id: "ecommerce",
-        name: "E-Commerce",
-        price: 8000,
-        features: [
-          "Everything in Professional +",
-          "Complete online store",
-          "Up to 50 products",
-          "6 months support",
-        ],
-        included: [
-          "Card and PayPal payments",
-          "Inventory management",
-          "Integrated shipping",
-        ],
-      },
-    ],
-    financing: "We offer flexible payment plans for local businesses",
   },
   results: {
     title: "Results From Our Projects",
@@ -532,7 +408,7 @@ export const servicesContentEN: ServicesContent = {
         id: "maintenance",
         question: "What does maintenance include?",
         answer:
-          "Security updates, backups, uptime monitoring, and technical support. Basic plans include 1 month, Professional 3 months, E-Commerce 6 months.",
+          "Security updates, backups, uptime monitoring, and technical support.",
       },
       {
         id: "mobile",
@@ -544,7 +420,7 @@ export const servicesContentEN: ServicesContent = {
         id: "google",
         question: "Will my business appear on Google?",
         answer:
-          "Yes. I include basic SEO in all plans. For maximum visibility, I recommend the Google Business Optimization service ($500).",
+          "Yes. Every website includes basic SEO and the setup of your Google Business Profile.",
       },
       {
         id: "english",
