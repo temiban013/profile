@@ -28,8 +28,8 @@ When writing Next.js code, consult the version-matched docs at
 
 **Content Strategy**
 - Lead with business outcomes, not technical details
-- Quantify value: percentages, dollars, time saved
-- Feature case studies with clear before/after metrics
+- Quantify value (percentages, dollars, time saved) only with a figure that has a recorded source Mario confirmed; never produce a number to fill the slot. With no sourced figure, describe the outcome in words
+- Feature case studies; show before/after metrics only where both measurements are on record
 
 **Design Guidelines**
 - Colors: Professional navy/blue (OKLCH) - see Tailwind config
