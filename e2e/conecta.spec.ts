@@ -79,7 +79,12 @@ test.describe("/conecta save-contact share path", () => {
 
   test("Android with file sharing hands the .vcf to navigator.share", async ({
     browser,
+    browserName,
   }) => {
+    // Android browsers run on Blink or Gecko. An Android user agent inside a
+    // WebKit engine is not a real device, and the share stub never fires there.
+    test.skip(browserName === "webkit", "No WebKit browsers on Android");
+
     const context = await browser.newContext({
       userAgent: ANDROID_UA,
       viewport: MOBILE_VIEWPORT,
