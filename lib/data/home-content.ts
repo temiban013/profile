@@ -131,7 +131,7 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
     },
     cases: {
       eyebrow: "Casos de estudio",
-      title: "Trabajo que está en producción",
+      title: "Lo que hemos construido",
       featured: {
         id: "cafe-papamin",
         kicker: "E-commerce · Café Papamín, San Sebastián",
@@ -294,7 +294,7 @@ export const homeContent: Record<LanguageKey, HomeContent> = {
     },
     cases: {
       eyebrow: "Case studies",
-      title: "Work that is in production",
+      title: "What we have built",
       featured: {
         id: "cafe-papamin",
         kicker: "E-commerce · Café Papamín, San Sebastián",

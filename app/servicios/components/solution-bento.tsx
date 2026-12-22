@@ -43,7 +43,7 @@ export function SolutionBento() {
               <h3 className="text-2xl font-bold">Visibilidad en Google Maps</h3>
             </div>
             <p className="text-white/90 text-lg mb-6">
-              Tu negocio aparece cuando los turistas buscan &ldquo;restaurante cerca de mí&rdquo;
+              Para que tu negocio pueda aparecer cuando los turistas buscan &ldquo;restaurante cerca de mí&rdquo;
             </p>
             <div className="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/20">
               <div className="flex items-center gap-2 mb-3">
@@ -89,7 +89,7 @@ export function SolutionBento() {
             </div>
             <div className="mt-6 p-4 bg-gold-500/10 rounded-xl border border-gold-500/20">
               <p className="text-sm font-semibold text-ocean-900">
-                → TÚ APARECES en los resultados
+                → Tu negocio puede aparecer en los resultados
               </p>
             </div>
           </motion.div>
@@ -118,7 +118,7 @@ export function SolutionBento() {
                 <ul className="space-y-2 text-white/80">
                   <li className="flex items-start gap-2">
                     <span className="text-red-400 mt-1">✗</span>
-                    <span>Invisible en Google</span>
+                    <span>Difícil de encontrar en Google</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-red-400 mt-1">✗</span>
@@ -148,11 +148,11 @@ export function SolutionBento() {
                 <ul className="space-y-2 text-white/90">
                   <li className="flex items-start gap-2">
                     <span className="text-teal-400 mt-1">✓</span>
-                    <span>Visible en Google 24/7</span>
+                    <span>Tu información disponible 24/7</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-teal-400 mt-1">✓</span>
-                    <span>Captura turistas buscando</span>
+                    <span>Listo para los turistas que buscan</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-teal-400 mt-1">✓</span>
