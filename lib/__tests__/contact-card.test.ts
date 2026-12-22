@@ -29,13 +29,11 @@ describe("buildVCard", () => {
     expect(vcard).toContain(`TITLE:${CONTACT_CARD.title}`);
   });
 
-  it("includes both TEL lines, WORK then CELL", () => {
+  it("includes exactly one TEL line, the office number", () => {
     expect(vcard).toContain(
       `TEL;TYPE=WORK,VOICE:${CONTACT_CARD.phones.office.e164}`
     );
-    expect(vcard).toContain(
-      `TEL;TYPE=CELL,VOICE:${CONTACT_CARD.phones.cell.e164}`
-    );
+    expect(lines.filter((line) => line.startsWith("TEL"))).toHaveLength(1);
   });
 
   it("includes EMAIL", () => {

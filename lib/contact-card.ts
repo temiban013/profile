@@ -2,8 +2,11 @@
 // Single source of truth for Mario Ayala's contact details — shared by the
 // /conecta landing page (app/conecta/conecta-client.tsx) and its vCard
 // download (app/conecta/mario.vcf/route.ts). Field values are kept in parity
-// with the VCARD constant in ~/Pictures/nitaino-qr/source/build.cjs so the
-// QR-code vCard and the web download never drift apart.
+// with the VCARD constant in scripts/qr/build.cjs so the QR-code vCard and
+// the web download never drift apart.
+//
+// One phone number: the 787 office line is the only one published anywhere
+// (Mario, 2026-12-21, approval A4).
 //
 // Street address is intentionally omitted — see decision D-3 (app/page.tsx),
 // reaffirmed for /conecta in the 2026-09-18 networking-lead-capture handoff:
@@ -23,11 +26,6 @@ export const CONTACT_CARD = {
       display: "+1 (787) 458-5702",
       whatsapp: "17874585702",
     },
-    cell: {
-      e164: "+14074767353",
-      display: "+1 (407) 476-7353",
-      whatsapp: "14074767353",
-    },
   },
   email: "mario@nitainodigital.com",
   siteUrl: "https://www.nitainodigital.com",
@@ -39,8 +37,8 @@ export const CONTACT_CARD = {
 /**
  * Builds a vCard 3.0 payload with CRLF line endings (RFC 6350 §3.1).
  * Field-for-field parity with the QR generator's VCARD constant in
- * ~/Pictures/nitaino-qr/source/build.cjs: N, FN, ORG, TITLE, both TEL lines
- * (WORK then CELL), EMAIL, URL, in the same order. No ADR.
+ * scripts/qr/build.cjs: N, FN, ORG, TITLE, one TEL line (WORK), EMAIL, URL,
+ * in the same order. No ADR.
  */
 export function buildVCard(): string {
   const { familyName, givenName, fullName, org, title, phones, email, siteUrl } =
@@ -54,7 +52,6 @@ export function buildVCard(): string {
     `ORG:${org}`,
     `TITLE:${title}`,
     `TEL;TYPE=WORK,VOICE:${phones.office.e164}`,
-    `TEL;TYPE=CELL,VOICE:${phones.cell.e164}`,
     `EMAIL;TYPE=WORK:${email}`,
     `URL:${siteUrl}`,
     "END:VCARD",

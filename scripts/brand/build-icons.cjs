@@ -5,9 +5,9 @@
 /**
  * scripts/brand/build-icons.cjs — PTF-107 WS-B
  *
- * Regenerates Nitaíno Digital's icon/OG assets from the traced three-polygon
- * vector mark (public/nitaino-mark.svg), replacing the soft-edged AI bitmap
- * mark (public/nitaino-mark.png).
+ * Regenerates Nitaíno Digital's logo, icon and OG assets from the vector
+ * masters adopted 2026-12-02: public/nitaino-mark.svg (emblem) and
+ * scripts/brand/nitaino-logo.svg (full logo).
  *
  * Two modes:
  *
@@ -23,14 +23,14 @@
  *
  *   --write               Regenerates the real raster assets: favicon-16x16,
  *                         favicon-32x32, apple-touch-icon, android-chrome
- *                         192/512, public/nitaino-mark.png and app/favicon.ico
+ *                         192/512 (plus the maskable 512), nitaino-logo.png,
+ *                         public/nitaino-mark.png and app/favicon.ico
  *                         (PNG-in-ICO container, hand-built, no extra
  *                         dependency). Overwrites live, deployed assets;
  *                         review --compare's output first.
  *
  *   --with-og             With --write, also regenerates public/og-nitaino.png.
- *                         Off by default: the OG text renders in a generic
- *                         font until a Geist font file is wired in.
+ *                         Off by default.
  *
  * Usage:
  *   node scripts/brand/build-icons.cjs                       # compare (default)
@@ -47,28 +47,22 @@ const PUBLIC_DIR = path.join(ROOT, "public");
 const APP_DIR = path.join(ROOT, "app");
 
 const MARK_SVG = path.join(PUBLIC_DIR, "nitaino-mark.svg");
+// Vector master of the full logo, versioned next to this script
+const LOGO_SVG = path.join(__dirname, "nitaino-logo.svg");
 const OLD_MARK_PNG = path.join(PUBLIC_DIR, "nitaino-mark.png");
 const DEFAULT_COMPARE_OUT = path.join(__dirname, "out", "mark-compare.png");
 
-// Brand colors — see public/nitaino-mark.svg, traced from
-// ~/Pictures/nitaino-qr/source/build.cjs `MARK` (512x512 space). Only NAVY
-// and ROYAL are referenced directly here (for OG wordmark text); SKY is
-// baked into the mark SVG/PNG renders themselves.
-const NAVY = "#183673";
-const ROYAL = "#286ce0";
+const BG_WHITE = "#ffffff";
+const OCTAGON = "#DAF6FC"; // octagon fill of the 2026-12-02 mark
+const OG_LOGO_WIDTH = 860;
+const MASKABLE_CONTENT_RATIO = 0.76;
 
-// Background conventions measured from the CURRENT committed assets so
-// --write reproduces them (see build report for the measurements):
+// Conventions:
 //   - favicon-16/32, android-chrome-192/512, nitaino-mark.png: transparent
-//     background, mark rasterized directly (no extra frame/padding beyond
-//     what's already baked into the 512 mark artwork).
-//   - apple-touch-icon.png (180x180): opaque background_color (#EFF6FA,
-//     matches app/manifest.ts), mark content inset to ~83.9% of the canvas
-//     (measured bbox 126x135 of 180x180, centered) — i.e. more "safe zone"
-//     padding than the transparent icons.
-//   - og-nitaino.png (1200x630): opaque #EFF6FA background, mark on the left
-//     at ~799x401 within the 1200x630 canvas, wordmark + tagline to the
-//     right/below (see writeOgImage()).
+//     background, mark rasterized edge to edge.
+//   - apple-touch-icon.png (180x180): opaque white, mark at ~83.9%.
+//   - android-chrome-512x512-maskable.png: opaque #DAF6FC, mark in the safe zone.
+//   - og-nitaino.png (1200x630): opaque white, full logo centered.
 const BG_LIGHT = "#EFF6FA"; // app/manifest.ts background_color
 const BG_DARK = "#0B1220"; // compare-mode-only dark swatch, not a site color
 const APPLE_ICON_SIZE = 180;
@@ -244,7 +238,7 @@ async function buildCompareImage(outPath) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// --write mode (implemented, NOT executed as of PTF-107 WS-B)
+// --write mode
 // ─────────────────────────────────────────────────────────────────────────
 
 /** Hand-built PNG-in-ICO container (no extra dependency). */
@@ -275,49 +269,35 @@ function buildIco(images) {
   return Buffer.concat([header, ...images.map((img) => img.png)]);
 }
 
+/** Rasterize the full logo (vector master) at `width` px wide, transparent. */
+async function rasterizeLogoSvg(width) {
+  return sharp(LOGO_SVG, { density: 72 })
+    .resize({ width, fit: "contain" })
+    .png()
+    .toBuffer();
+}
+
+/** og-nitaino.png: 1200x630, full logo centered on solid white. */
 async function writeOgImage(outPath) {
-  // Reproduces the measured layout of the current public/og-nitaino.png:
-  // 1200x630, #EFF6FA background, mark on the left (~799x401, vertically
-  // centered), wordmark + tagline + caption to the right/below.
-  //
-  // NOTE (honesty flag): the wordmark/tagline/caption below are laid out
-  // with generic sans-serif via SVG <text>, not the site's actual Geist
-  // font — this script runs standalone (outside Next's font pipeline) and
-  // has no bundled font file. Text position/sizing is a best-effort match
-  // of the measured current image; glyph shapes and exact kerning WILL
-  // differ from the original until a real font file is wired in (e.g. via
-  // @fontsource/geist, already planned for WS-C's QR scripts). Review the
-  // rendered output before treating this as final.
-  const W = 1200;
-  const H = 630;
-  const markW = 300;
-  const markH = Math.round(markW * (457 / 427)); // preserve mark aspect ratio
-  const markLeft = 220;
-  const markTop = Math.round((H - markH) / 2);
-
-  const markPng = await sharp(MARK_SVG, { density: 72 * (markW / 512) })
-    .resize(markW, markH, { fit: "contain" })
+  const logo = await rasterizeLogoSvg(OG_LOGO_WIDTH);
+  await sharp({
+    create: { width: 1200, height: 630, channels: 4, background: BG_WHITE },
+  })
+    .composite([{ input: logo, gravity: "center" }])
+    .flatten({ background: BG_WHITE })
     .png()
-    .toBuffer();
-
-  const textX = markLeft + markW + 60;
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-      <rect x="0" y="0" width="${W}" height="${H}" fill="${BG_LIGHT}"/>
-      <text x="${textX}" y="270" font-family="sans-serif" font-size="72" font-weight="800" fill="${NAVY}">Nitaíno</text>
-      <text x="${textX}" y="340" font-family="sans-serif" font-size="52" font-weight="700" fill="${ROYAL}">Digital</text>
-      <text x="600" y="470" font-family="serif" font-style="italic" font-size="28" fill="${NAVY}" text-anchor="middle">Soluciones digitales con raíces taínas</text>
-      <text x="600" y="525" font-family="sans-serif" font-size="18" letter-spacing="3" fill="#6b7280" text-anchor="middle">AI ENGINEERING · WEB · VIDEO · TRAINING — PUERTO RICO</text>
-    </svg>
-  `;
-
-  const base = await sharp(Buffer.from(svg)).png().toBuffer();
-  const final = await sharp(base)
-    .composite([{ input: markPng, top: markTop, left: markLeft }])
-    .png()
-    .toBuffer();
-  fs.writeFileSync(outPath, final);
+    .toFile(outPath);
   return outPath;
+}
+
+/** Mark centered on an opaque square, scaled to `ratio` of the canvas. */
+async function markOnSquare(size, ratio, background) {
+  const mark = await rasterizeMarkSvg(Math.round(size * ratio));
+  return sharp({ create: { width: size, height: size, channels: 4, background } })
+    .composite([{ input: mark, gravity: "center" }])
+    .flatten({ background })
+    .png()
+    .toBuffer();
 }
 
 async function writeAll({ withOg }) {
@@ -333,36 +313,31 @@ async function writeAll({ withOg }) {
   fs.writeFileSync(path.join(PUBLIC_DIR, "android-chrome-512x512.png"), mark512);
   fs.writeFileSync(path.join(PUBLIC_DIR, "nitaino-mark.png"), mark512);
 
-  // apple-touch-icon.png — 180x180, opaque #EFF6FA background, mark inset to
-  // the measured ~83.9% content ratio, centered.
-  const appleContentSize = Math.round(APPLE_ICON_SIZE * APPLE_ICON_CONTENT_RATIO);
-  const appleMark = await rasterizeMarkSvg(appleContentSize);
-  const appleBg = await sharp({
-    create: {
-      width: APPLE_ICON_SIZE,
-      height: APPLE_ICON_SIZE,
-      channels: 4,
-      background: BG_LIGHT,
-    },
-  })
-    .png()
-    .toBuffer();
-  const appleOffset = Math.round((APPLE_ICON_SIZE - appleContentSize) / 2);
-  const appleIcon = await sharp(appleBg)
-    .composite([{ input: appleMark, top: appleOffset, left: appleOffset }])
-    .png()
-    .toBuffer();
-  fs.writeFileSync(path.join(PUBLIC_DIR, "apple-touch-icon.png"), appleIcon);
+  // apple-touch-icon.png — opaque white: iOS fills transparency with black.
+  fs.writeFileSync(
+    path.join(PUBLIC_DIR, "apple-touch-icon.png"),
+    await markOnSquare(APPLE_ICON_SIZE, APPLE_ICON_CONTENT_RATIO, BG_WHITE)
+  );
 
-  // OG image — opt-in (--with-og). writeOgImage() draws its text in a generic
-  // font, not Geist, so it stays off until a Geist font file is wired in.
+  // Maskable icon — full-bleed octagon color. The emblem sits inside the
+  // central 80% circle every launcher mask keeps.
+  fs.writeFileSync(
+    path.join(PUBLIC_DIR, "android-chrome-512x512-maskable.png"),
+    await markOnSquare(512, MASKABLE_CONTENT_RATIO, OCTAGON)
+  );
+
+  // Full logo, transparent, 1600 px wide (LOGO_INTRINSIC in
+  // components/navbar/logo.tsx must match the output size).
+  fs.writeFileSync(path.join(PUBLIC_DIR, "nitaino-logo.png"), await rasterizeLogoSvg(1600));
+
   if (withOg) await writeOgImage(path.join(PUBLIC_DIR, "og-nitaino.png"));
 
-  // favicon.ico — single 32x32 PNG-in-ICO entry, matching today's convention
-  // ("1 icon, 32x32, 32 bits/pixel").
-  const favicon32 = await rasterizeMarkSvg(32);
-  const ico = buildIco([{ size: 32, png: favicon32 }]);
-  fs.writeFileSync(path.join(APP_DIR, "favicon.ico"), ico);
+  // favicon.ico — 16, 32 and 48 px PNG-in-ICO entries.
+  const icoImages = [];
+  for (const size of [16, 32, 48]) {
+    icoImages.push({ size, png: await rasterizeMarkSvg(size) });
+  }
+  fs.writeFileSync(path.join(APP_DIR, "favicon.ico"), buildIco(icoImages));
 }
 
 // ─────────────────────────────────────────────────────────────────────────

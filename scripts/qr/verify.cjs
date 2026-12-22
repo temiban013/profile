@@ -20,7 +20,7 @@ const CONECTA_URL = 'https://www.nitainodigital.com/conecta?utm_source=qr';
 // itself kept in field-for-field + byte parity with lib/contact-card.ts
 // buildVCard(), trailing CRLF included).
 const VCARD = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Ayala;Mario Rafael;;;', 'FN:Mario Rafael Ayala', 'ORG:Nitaíno Digital', 'TITLE:Fundador',
-  'TEL;TYPE=WORK,VOICE:+17874585702', 'TEL;TYPE=CELL,VOICE:+14074767353', 'EMAIL;TYPE=WORK:mario@nitainodigital.com', `URL:${SITE}`, 'END:VCARD'].join('\r\n') + '\r\n';
+  'TEL;TYPE=WORK,VOICE:+17874585702', 'EMAIL;TYPE=WORK:mario@nitainodigital.com', `URL:${SITE}`, 'END:VCARD'].join('\r\n') + '\r\n';
 // [file, expected payload, error-correction level, pixels per module in the file]
 const FILES = [['nitaino-qr.png', CONECTA_URL, 'H', 30], ['nitaino-qr-card.png', CONECTA_URL, 'H', 20], ['nitaino-contact.png', VCARD, 'Q', 16], ['nitaino-contact-card.png', VCARD, 'Q', 9]];
 const variants = [

@@ -20,20 +20,19 @@ test.describe("/conecta landing page", () => {
     await expect(robotsMeta).toHaveAttribute("content", /follow/);
   });
 
-  test("both WhatsApp buttons point at the right numbers", async ({
+  test("the only WhatsApp button points at the 787 number", async ({
     page,
   }) => {
     await page.goto("/conecta");
 
     // Scoped to <main>: the site-wide Footer also renders a WhatsApp icon
-    // (NEXT_PUBLIC_SOCIAL_WHATSAPP, currently the cell number) outside
-    // <main>, which would otherwise double-match the cell selector.
+    // (NEXT_PUBLIC_SOCIAL_WHATSAPP) outside <main>.
     const main = page.locator("main");
     const officeLink = main.locator('a[href*="wa.me/17874585702"]');
-    const cellLink = main.locator('a[href*="wa.me/14074767353"]');
+    const retiredAreaCodeLink = main.locator('a[href*="wa.me/1407"]');
 
     await expect(officeLink).toHaveCount(1);
-    await expect(cellLink).toHaveCount(1);
+    await expect(retiredAreaCodeLink).toHaveCount(0);
   });
 
   test("renders normally with a utm_source query string", async ({
@@ -70,7 +69,7 @@ test.describe("/conecta/mario.vcf download", () => {
     const body = await response.text();
     expect(body.startsWith("BEGIN:VCARD")).toBe(true);
     expect(body).toContain("TEL;TYPE=WORK,VOICE:+17874585702");
-    expect(body).toContain("TEL;TYPE=CELL,VOICE:+14074767353");
+    expect(body).not.toContain("TYPE=CELL");
   });
 });
 

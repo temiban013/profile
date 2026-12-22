@@ -13,7 +13,7 @@ for the evidence.
 - **`build.cjs`** — generates the QR codes and cards. Two variants:
   - `nitaino-qr` — payload **`https://www.nitainodigital.com/conecta?utm_source=qr`**.
     Error correction level H, ink `#0e2148`, rounded modules, vector mark
-    (`public/nitaino-mark.svg`'s three polygons, inlined in this script)
+    (the octagon and triangles of `public/nitaino-mark.svg`, inlined in this script)
     centered in a cleared 9×9-module zone. Produces:
     - `nitaino-qr.svg` / `.png` — standalone QR, 4-module quiet zone.
     - `nitaino-qr-card.svg` / `.png` — 1080×1920 lock-screen card.
@@ -25,7 +25,7 @@ for the evidence.
   - `nitaino-contact` — payload is a vCard 3.0 (CRLF line endings), kept in
     field-for-field and byte parity with `lib/contact-card.ts`'s
     `buildVCard()`. Error correction level Q, same rendering rules. **Phone-
-    screen use only — never print this one.** At 77 modules it's too dense
+    screen use only — never print this one.** At 69 modules it's too dense
     to scan reliably at business-card size (see the handoff's verification
     notes). Produces the same three outputs (`nitaino-contact.svg/.png`,
     `nitaino-contact-card.svg/.png`); no print variant is generated for it.

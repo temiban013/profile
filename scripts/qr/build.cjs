@@ -27,7 +27,7 @@ const sharp = require("sharp");
 const SITE = "https://www.nitainodigital.com";
 const CONECTA_URL = "https://www.nitainodigital.com/conecta?utm_source=qr";
 
-// vCard 3.0, CRLF line endings — phone-screen use only, never printed (77
+// vCard 3.0, CRLF line endings — phone-screen use only, never printed (69
 // modules is too dense at card size). Field-for-field parity with
 // lib/contact-card.ts buildVCard(), including its trailing CRLF, so this QR
 // decodes to the exact bytes the "Guardar contacto" download serves. This
@@ -43,7 +43,6 @@ const VCARD =
     "ORG:Nitaíno Digital",
     "TITLE:Fundador",
     "TEL;TYPE=WORK,VOICE:+17874585702",
-    "TEL;TYPE=CELL,VOICE:+14074767353",
     "EMAIL;TYPE=WORK:mario@nitainodigital.com",
     `URL:${SITE}`,
     "END:VCARD",
@@ -61,9 +60,9 @@ const VCARD =
 // larger code. See the build output for the confirmed module count.
 const VARIANTS = [
   { name: 'nitaino-qr', payload: CONECTA_URL, ecl: 'H', logo: 9, cardModule: 17, soloModule: 30,
-    pill: 'nitainodigital.com', bottom: 'Oficina +1 (787) 458-5702  ·  Cel +1 (407) 476-7353', bottom2: 'mario@nitainodigital.com' },
+    pill: 'nitainodigital.com', bottom: 'Oficina +1 (787) 458-5702', bottom2: 'mario@nitainodigital.com' },
   { name: 'nitaino-contact', payload: VCARD, ecl: 'Q', logo: 15, cardModule: 9, soloModule: 16,
-    pill: 'Guarda mi contacto', bottom: 'Oficina +1 (787) 458-5702  ·  Cel +1 (407) 476-7353', bottom2: 'mario@nitainodigital.com' },
+    pill: 'Guarda mi contacto', bottom: 'Oficina +1 (787) 458-5702', bottom2: 'mario@nitainodigital.com' },
 ];
 const OUT = path.join(__dirname, 'out');
 fs.mkdirSync(OUT, { recursive: true });
@@ -76,18 +75,19 @@ const SKY = '#53d5f6';
 // lighter brand navy stop decoding once glare lifts the blacks; this ink matches a plain black QR.
 const INK = '#0e2148';
 
-// The mark as vectors, traced from public/nitaino-mark.png (512x512) with
-// scripts/qr/trace.cjs: three flat shapes in the brand blues, so the SVGs
-// contain no bitmap. Identical to the three <polygon> elements in
-// public/nitaino-mark.svg (same points, same fill colors, same 512 space) —
-// kept inlined here (rather than parsed from the SVG at build time) so this
-// script has no dependency on an XML/SVG parser; if the SVG's polygons ever
-// change, update this constant to match.
-const MARK_VIEW = 512;
+// The mark as vectors: the octagon and three triangles of
+// public/nitaino-mark.svg (logo adopted 2026-12-02), same points and fills.
+// Kept inlined here (rather than parsed from the SVG at build time) so this
+// script has no dependency on an XML/SVG parser; if the SVG ever changes,
+// update this constant to match.
+const MARK_VIEW = 1147.83;
 const MARK = (
-  `<polygon points="36,255 409,106 257,466" fill="${SKY}"/>` +
-  `<polygon points="101,106 254,255 101,404" fill="${NAVY}"/>` +
-  `<polygon points="257,46 476,253 257,253" fill="${ROYAL}"/>`
+  `<g transform="translate(-43.37 -7.53)">` +
+  `<path fill="#daf6fc" d="M1023.11,987.26 617.29,1155.36 211.47,987.26 43.37,581.44 211.47,175.62 617.29,7.53 1023.11,175.62 1191.20,581.44Z"/>` +
+  `<path fill="${SKY}" d="M99.81,582.59 976.32,232.46 619.14,1078.42Z"/>` +
+  `<path fill="${NAVY}" d="M252.55,232.46 252.55,932.73 612.09,582.59Z"/>` +
+  `<path fill="${ROYAL}" d="M619.14,91.46 619.14,577.89 1133.77,577.89Z"/>` +
+  `</g>`
 );
 
 const fontFile = (w) =>
@@ -246,7 +246,7 @@ function cardSvg() {
 // New for PTF-106: the source script only produced the lock-screen card and
 // bare standalone QR above; it had no print layout. This adds one, for the
 // website/conecta variant only (see printCards() below) — the vCard variant
-// stays phone-screen only per the handoff (77 modules is too dense to print
+// stays phone-screen only per the handoff (69 modules is too dense to print
 // at card size).
 function printCardSvg() {
   const DPI = 300;

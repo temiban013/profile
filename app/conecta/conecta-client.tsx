@@ -28,8 +28,7 @@ const translations = {
     role: "Fundador",
     saveContact: "Guardar contacto",
     saveContactHint: "Se abre en Contactos en iPhone y Android",
-    whatsappOffice: "WhatsApp oficina",
-    whatsappCell: "WhatsApp celular",
+    whatsapp: "WhatsApp",
     call: "Llamar",
     email: "Enviar correo",
     calendly: "Agendar una llamada",
@@ -42,8 +41,7 @@ const translations = {
     role: "Founder",
     saveContact: "Save contact",
     saveContactHint: "Opens in Contacts on iPhone and Android",
-    whatsappOffice: "WhatsApp office",
-    whatsappCell: "WhatsApp cell",
+    whatsapp: "WhatsApp",
     call: "Call",
     email: "Send email",
     calendly: "Schedule a call",
@@ -54,13 +52,9 @@ const translations = {
 
 const VCARD_HREF = "/conecta/mario.vcf";
 const VCARD_FILENAME = "mario-ayala.vcf";
-const WHATSAPP_OFFICE_URL = formatSocialUrl(
+const WHATSAPP_URL = formatSocialUrl(
   "whatsapp",
   CONTACT_CARD.phones.office.whatsapp
-);
-const WHATSAPP_CELL_URL = formatSocialUrl(
-  "whatsapp",
-  CONTACT_CARD.phones.cell.whatsapp
 );
 const TEL_HREF = `tel:${CONTACT_CARD.phones.office.e164}`;
 const MAILTO_HREF = `mailto:${CONTACT_CARD.email}`;
@@ -180,7 +174,7 @@ export default function ConectaClient() {
           height={512}
           priority
           unoptimized
-          className="w-16 h-16 rounded-2xl professional-shadow"
+          className="w-20 h-20"
         />
 
         <Badge variant="secondary" className="mt-5 professional-shadow">
@@ -217,42 +211,33 @@ export default function ConectaClient() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <ActionLink
-            href={WHATSAPP_OFFICE_URL}
-            icon={<MessageCircle className="h-5 w-5" />}
-            label={t.whatsappOffice}
-            index={2}
-            external
-          />
-          <ActionLink
-            href={WHATSAPP_CELL_URL}
-            icon={<MessageCircle className="h-5 w-5" />}
-            label={t.whatsappCell}
-            index={3}
-            external
-          />
-        </div>
+        <ActionLink
+          href={WHATSAPP_URL}
+          icon={<MessageCircle className="h-5 w-5" />}
+          label={t.whatsapp}
+          index={2}
+          external
+        />
 
         <ActionLink
           href={TEL_HREF}
           icon={<Phone className="h-5 w-5" />}
           label={t.call}
-          index={4}
+          index={3}
         />
 
         <ActionLink
           href={MAILTO_HREF}
           icon={<Mail className="h-5 w-5" />}
           label={t.email}
-          index={5}
+          index={4}
         />
 
         <ActionLink
           href={CONTACT_CARD.calendlyUrl}
           icon={<Calendar className="h-5 w-5" />}
           label={t.calendly}
-          index={6}
+          index={5}
           external
         />
 
@@ -260,7 +245,7 @@ export default function ConectaClient() {
           href={CONTACT_CARD.linkedinUrl}
           icon={<Linkedin className="h-5 w-5" />}
           label={t.linkedin}
-          index={7}
+          index={6}
           external
         />
       </div>
