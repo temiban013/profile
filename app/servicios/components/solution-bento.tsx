@@ -183,7 +183,7 @@ export function SolutionBento() {
               <h3 className="text-xl font-bold text-ocean-900">Mobile Ready</h3>
             </div>
             <p className="text-neutral-600 mb-4">
-              85% de los turistas buscan en móvil
+              Los turistas buscan desde el celular
             </p>
             <div className="bg-ocean-50 rounded-xl p-4">
               <div className="flex items-center gap-2 text-sm text-ocean-900">

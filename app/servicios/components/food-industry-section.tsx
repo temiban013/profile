@@ -125,7 +125,7 @@ export function FoodIndustrySection() {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.5 }}
                 >
-                  Papamín Coffee
+                  Café Papamín
                 </motion.h3>
 
                 <motion.p
@@ -134,17 +134,17 @@ export function FoodIndustrySection() {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.55 }}
                 >
-                  Cafetería Artesanal
+                  Tienda de café en línea · San Sebastián
                 </motion.p>
 
-                <motion.blockquote
-                  className="text-lg text-white/90 mb-6 italic border-l-4 border-teal-400 pl-6"
+                <motion.p
+                  className="text-lg text-white/90 mb-6 border-l-4 border-teal-400 pl-6"
                   initial={{ opacity: 0, y: 10 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.6 }}
                 >
-                  &ldquo;Mario nos ayudó a llevar nuestro café más allá de Puerto Rico. Su experiencia en e-commerce fue invaluable.&rdquo;
-                </motion.blockquote>
+                  Antes vendía por ATH Móvil y WhatsApp; hoy cobra con tarjeta y PayPal.
+                </motion.p>
 
                 <motion.div
                   className="bg-teal-500/20 backdrop-blur rounded-xl p-4 border border-teal-400/30 mb-6"
@@ -153,7 +153,7 @@ export function FoodIndustrySection() {
                   transition={{ duration: 0.6, delay: 0.65 }}
                 >
                   <p className="text-teal-100 font-medium">
-                    <span className="text-gold-400">Resultado:</span> +124% impresiones en Google en 6 meses y envíos cotizados a 3 zonas de EE.UU.
+                    <span className="text-gold-400">Resultado:</span> envíos cotizados a 3 zonas (Puerto Rico, EE. UU. continental y Hawái/Alaska)
                   </p>
                 </motion.div>
 
@@ -193,7 +193,7 @@ export function FoodIndustrySection() {
                   whileHover={{ y: -4 }}
                 >
                   <div className="text-3xl font-bold text-teal-400 mb-2">3</div>
-                  <p className="text-white/80 text-sm font-medium">Territorios Activos</p>
+                  <p className="text-white/80 text-sm font-medium">Zonas de envío</p>
                 </motion.div>
 
                 <motion.div
@@ -214,8 +214,8 @@ export function FoodIndustrySection() {
                   transition={{ duration: 0.6, delay: 0.7 }}
                   whileHover={{ y: -4 }}
                 >
-                  <div className="text-3xl font-bold text-teal-400 mb-2">+500</div>
-                  <p className="text-white/80 text-sm font-medium">Clientes Mensuales</p>
+                  <div className="text-3xl font-bold text-teal-400 mb-2">+124%</div>
+                  <p className="text-white/80 text-sm font-medium">Impresiones en Google en 6 meses</p>
                 </motion.div>
 
                 <motion.div
@@ -225,8 +225,8 @@ export function FoodIndustrySection() {
                   transition={{ duration: 0.6, delay: 0.75 }}
                   whileHover={{ y: -4 }}
                 >
-                  <div className="text-3xl font-bold text-gold-400 mb-2">↑40%</div>
-                  <p className="text-white/80 text-sm font-medium">Crecimiento de Ventas</p>
+                  <div className="text-3xl font-bold text-gold-400 mb-2">+105%</div>
+                  <p className="text-white/80 text-sm font-medium">Clics en Google en 6 meses</p>
                 </motion.div>
               </div>
             </div>

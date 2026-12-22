@@ -28,13 +28,14 @@ export const projectData: Record<"en" | "es", Project[]> = {
       id: "cafe-papamin",
       titulo: "Café Papamín",
       descripcion:
-        "Bilingual online store for Café Papamín, a Puerto Rican coffee brand from San Sebastián. Launched in 2025 and grown into full e-commerce in 2026: a shipping engine with cost-optimal box packing and live rate quotes across three destination zones (Puerto Rico, US mainland, Hawaii/Alaska), an admin order queue with per-carrier dispatch exports, Stripe Hosted Checkout built and hardened for the final launch phase, and monthly web-performance reports delivered to the client.",
+        "Bilingual online store for Café Papamín, a Puerto Rican coffee brand from San Sebastián. Launched in 2025 and grown into full e-commerce in 2026: a shipping engine with cost-optimal box packing and live rate quotes across three destination zones (Puerto Rico, US mainland, Hawaii/Alaska), an admin order queue with per-carrier dispatch exports, card checkout live since August 2026 and PayPal since November 2026, and monthly web-performance reports delivered to the client.",
       imagen: "/papamin-preview.webp",
       tecnologias: [
         "Next.js 16",
         "TypeScript",
         "Neon PostgreSQL",
         "Stripe Checkout",
+        "PayPal",
         "next-intl",
         "Vitest",
         "Playwright",
@@ -88,7 +89,7 @@ export const projectData: Record<"en" | "es", Project[]> = {
       id: "berrios-sign-library",
       titulo: "Berríos Corporate Sign Library",
       descripcion:
-        "B2B corporate accessibility pilot built on the Gespervis platform: a 138-sign workplace ASL library with video delivery via Cloudflare R2, a mirror-mode player so employees imitate signs as in a mirror, and a fully partner-branded learning portal with dedicated SEO. Includes the Shopper Accesible proposal for accessible in-store customer service.",
+        "B2B corporate accessibility pilot built on the Gespervis platform: a 138-sign workplace ASL library with video delivery via Cloudflare R2, a mirror-mode player so employees imitate signs as in a mirror, and a fully partner-branded learning portal with dedicated SEO.",
       imagen: "/berrios-preview.webp",
       tecnologias: [
         "Next.js 16",
@@ -115,9 +116,9 @@ export const projectData: Record<"en" | "es", Project[]> = {
     },
     {
       id: "gespervis-school",
-      titulo: "Gespervis ASL School",
+      titulo: "Gespervis — Sign-Language Education Platform",
       descripcion:
-        "Full-stack ASL education platform for Puerto Rico's deaf community. Features an AI sign validator powered by Claude vision—students submit a photo performing a sign and receive instant feedback—plus live virtual classrooms (Daily.co), dual enrollment systems, four specialty tracks (Medical, Legal, Government, Technology), Stripe payments with installments, and certificate generation. Built with Claude Code's agentic orchestration and verified by 7,000+ automated tests.",
+        "Full-stack ASL education platform for Puerto Rico's deaf community. Features an AI sign validator powered by Claude vision—students submit a photo performing a sign and receive instant feedback—plus live virtual classrooms (Daily.co), dual enrollment systems, four specialty tracks (Medical, Legal, Government, Technology), Stripe payments with installments, and certificate generation. Built with Claude Code's agentic orchestration.",
       imagen: "/gespervis-preview.webp",
       tecnologias: [
         "Next.js 16",
@@ -141,7 +142,7 @@ export const projectData: Record<"en" | "es", Project[]> = {
         result:
           "Complete LMS with AI sign validation, live classrooms, and 4 specialized industry tracks",
         efficiency: "AI-orchestrated development with parallel agents",
-        timeline: "Production-ready in 12 weeks; now in corporate growth phase",
+        timeline: "In production",
       },
       clientType: "Education Business",
       industry: "ASL Education",
@@ -150,7 +151,7 @@ export const projectData: Record<"en" | "es", Project[]> = {
       id: "pabellon-fama-deporte",
       titulo: "Pabellón de la Fama del Deporte Humacaeño",
       descripcion:
-        "Official digital museum for Puerto Rico's Humacao Sports Hall of Fame. Features a searchable directory of 78 inducted sports legends, a 360° virtual museum tour built with Three.js, an interactive history timeline (1983–2024), a news section, and 'Visitas Distinguidas' video interviews published on YouTube. An ongoing retainer partnership—current initiatives include an online donations system (ATH Móvil, PayPal, Venmo). 95+ Lighthouse scores.",
+        "Official digital museum for Puerto Rico's Humacao Sports Hall of Fame. Features a searchable directory of inductees, a 360° virtual museum tour built with Three.js, an interactive history timeline (1983–2024), a news section, and 'Visitas Distinguidas' video interviews published on YouTube. An ongoing retainer partnership—current initiatives include an online donations system (ATH Móvil, PayPal, Venmo).",
       imagen: "/pabellon-preview.webp",
       tecnologias: [
         "Next.js 16",
@@ -163,13 +164,13 @@ export const projectData: Record<"en" | "es", Project[]> = {
         "YouTube Integration",
       ],
       categoria: "Cultural Heritage",
-      urlSitio: "https://pabellon.org",
+      urlSitio: "https://www.pfdh.org",
       urlGithub: `${process.env.NEXT_PUBLIC_SOCIAL_GITHUB}/pabellon-fama`,
       destacado: true,
       anio: 2025,
       businessImpact: {
         metric: "Digital Preservation Impact",
-        result: "78 sports legends digitally preserved with a 360° virtual museum",
+        result: "Sports legends digitally preserved with a 360° virtual museum",
         efficiency: "Ongoing retainer partnership with continuous new features",
         timeline: "Delivered in 8 weeks; in active evolution since 2025",
       },
@@ -272,13 +273,14 @@ export const projectData: Record<"en" | "es", Project[]> = {
       id: "cafe-papamin",
       titulo: "Café Papamín",
       descripcion:
-        "Tienda en línea bilingüe para Café Papamín, marca de café puertorriqueño de San Sebastián. Lanzada en 2025 y crecida a e-commerce completo en 2026: un motor de envíos con empaque óptimo de cajas y cotización de tarifas en vivo en tres zonas de destino (Puerto Rico, EE.UU. continental, Hawái/Alaska), cola de pedidos administrativa con exportes por transportista, Stripe Hosted Checkout construido y endurecido para la fase final de lanzamiento, e informes mensuales de rendimiento web entregados al cliente.",
+        "Tienda en línea bilingüe para Café Papamín, marca de café puertorriqueño de San Sebastián. Lanzada en 2025 y crecida a e-commerce completo en 2026: un motor de envíos con empaque óptimo de cajas y cotización de tarifas en vivo en tres zonas de destino (Puerto Rico, EE.UU. continental, Hawái/Alaska), cola de pedidos administrativa con exportes por transportista, cobro con tarjeta desde agosto de 2026 y con PayPal desde noviembre de 2026, e informes mensuales de rendimiento web entregados al cliente.",
       imagen: "/papamin-preview.webp",
       tecnologias: [
         "Next.js 16",
         "TypeScript",
         "Neon PostgreSQL",
         "Stripe Checkout",
+        "PayPal",
         "next-intl",
         "Vitest",
         "Playwright",
@@ -332,7 +334,7 @@ export const projectData: Record<"en" | "es", Project[]> = {
       id: "berrios-sign-library",
       titulo: "Biblioteca Corporativa de Señas Berríos",
       descripcion:
-        "Piloto B2B de accesibilidad corporativa construido sobre la plataforma Gespervis: una biblioteca de 138 señas del entorno laboral con video servido desde Cloudflare R2, un reproductor en modo espejo para que los empleados imiten las señas como frente a un espejo, y un portal de aprendizaje con la marca del socio y SEO dedicado. Incluye la propuesta Shopper Accesible para servicio al cliente accesible en tienda.",
+        "Piloto B2B de accesibilidad corporativa construido sobre la plataforma Gespervis: una biblioteca de 138 señas del entorno laboral con video servido desde Cloudflare R2, un reproductor en modo espejo para que los empleados imiten las señas como frente a un espejo, y un portal de aprendizaje con la marca del socio y SEO dedicado.",
       imagen: "/berrios-preview.webp",
       tecnologias: [
         "Next.js 16",
@@ -359,9 +361,9 @@ export const projectData: Record<"en" | "es", Project[]> = {
     },
     {
       id: "gespervis-school",
-      titulo: "Escuela Gespervis ASL",
+      titulo: "Gespervis — Plataforma de educación en lenguaje de señas",
       descripcion:
-        "Plataforma educativa full-stack de ASL para la comunidad sorda de Puerto Rico. Incluye un validador de señas con IA impulsado por visión de Claude—el estudiante somete una foto haciendo la seña y recibe retroalimentación instantánea—además de salones virtuales en vivo (Daily.co), inscripción dual, cuatro tracks especializados (Médico, Legal, Gobierno, Tecnología), pagos Stripe con planes de pago y generación de certificados. Construido con orquestación agéntica de Claude Code y verificado por más de 7,000 pruebas automatizadas.",
+        "Plataforma educativa full-stack de ASL para la comunidad sorda de Puerto Rico. Incluye un validador de señas con IA impulsado por visión de Claude—el estudiante somete una foto haciendo la seña y recibe retroalimentación instantánea—además de salones virtuales en vivo (Daily.co), inscripción dual, cuatro tracks especializados (Médico, Legal, Gobierno, Tecnología), pagos Stripe con planes de pago y generación de certificados. Construido con orquestación agéntica de Claude Code.",
       imagen: "/gespervis-preview.webp",
       tecnologias: [
         "Next.js 16",
@@ -385,7 +387,7 @@ export const projectData: Record<"en" | "es", Project[]> = {
         result:
           "LMS completo con validación de señas por IA, salones en vivo y 4 tracks de industria especializados",
         efficiency: "Desarrollo orquestado por IA con agentes paralelos",
-        timeline: "Listo para producción en 12 semanas; hoy en fase de crecimiento corporativo",
+        timeline: "En producción",
       },
       clientType: "Negocio Educativo",
       industry: "Educación ASL",
@@ -394,7 +396,7 @@ export const projectData: Record<"en" | "es", Project[]> = {
       id: "pabellon-fama-deporte",
       titulo: "Pabellón de la Fama del Deporte Humacaeño",
       descripcion:
-        "Museo digital oficial del Pabellón de la Fama del Deporte de Humacao, Puerto Rico. Incluye un directorio con búsqueda de 78 exaltados, un tour virtual 360° del museo construido con Three.js, una cronología interactiva (1983–2024), sección de noticias y las entrevistas en video 'Visitas Distinguidas' publicadas en YouTube. Una relación de servicio continuo (retainer)—las iniciativas actuales incluyen un sistema de donaciones en línea (ATH Móvil, PayPal, Venmo). Puntuaciones Lighthouse 95+.",
+        "Museo digital oficial del Pabellón de la Fama del Deporte de Humacao, Puerto Rico. Incluye un directorio de exaltados con búsqueda, un tour virtual 360° del museo construido con Three.js, una cronología interactiva (1983–2024), sección de noticias y las entrevistas en video 'Visitas Distinguidas' publicadas en YouTube. Una relación de servicio continuo (retainer)—las iniciativas actuales incluyen un sistema de donaciones en línea (ATH Móvil, PayPal, Venmo).",
       imagen: "/pabellon-preview.webp",
       tecnologias: [
         "Next.js 16",
@@ -407,13 +409,13 @@ export const projectData: Record<"en" | "es", Project[]> = {
         "Integración YouTube",
       ],
       categoria: "Patrimonio Cultural",
-      urlSitio: "https://pabellon.org",
+      urlSitio: "https://www.pfdh.org",
       urlGithub: `${process.env.NEXT_PUBLIC_SOCIAL_GITHUB}/pabellon-fama`,
       destacado: true,
       anio: 2025,
       businessImpact: {
         metric: "Impacto Preservación Digital",
-        result: "78 leyendas deportivas preservadas con un museo virtual 360°",
+        result: "Leyendas deportivas preservadas con un museo virtual 360°",
         efficiency: "Relación retainer continua con nuevas funciones constantes",
         timeline: "Entregado en 8 semanas; en evolución activa desde 2025",
       },

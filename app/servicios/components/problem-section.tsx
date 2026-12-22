@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "motion/react";
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
 import { servicesContentES } from "../data/services-content";
 
 export function ProblemSection() {
@@ -27,7 +27,7 @@ export function ProblemSection() {
         </motion.h2>
 
         {/* Pain Points Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {problem.painPoints.map((point, index) => (
             <motion.div
               key={point.title}
@@ -53,25 +53,6 @@ export function ProblemSection() {
             </motion.div>
           ))}
         </div>
-
-        {/* Animated Stat */}
-        <motion.div
-          className="max-w-3xl mx-auto text-center bg-gradient-to-br from-gold-500 to-gold-400 rounded-3xl p-8 sm:p-12 shadow-2xl"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-        >
-          <AnimatedCounter
-            value={problem.stat.value}
-            isInView={isInView}
-          />
-          <p className="text-xl sm:text-2xl text-ocean-900 font-medium mt-4">
-            {problem.stat.label}
-          </p>
-          <p className="text-lg text-ocean-800 mt-4 font-semibold">
-            ¿Cuánto de esto llega a tu negocio?
-          </p>
-        </motion.div>
       </div>
     </section>
   );
@@ -128,52 +109,4 @@ function PainPointIcon({ icon }: { icon: string }) {
   };
 
   return iconPaths[icon] || iconPaths["eye-off"];
-}
-
-// Animated counter component
-function AnimatedCounter({
-  value,
-  isInView,
-}: {
-  value: string;
-  isInView: boolean;
-}) {
-  const [displayValue, setDisplayValue] = useState("$0");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isInView || !mounted) return;
-
-    // Animate from 0 to 4.6 billion
-    const duration = 2000; // 2 seconds
-    const steps = 60;
-    const increment = 4.6 / steps;
-    let current = 0;
-    let step = 0;
-
-    const timer = setInterval(() => {
-      step++;
-      current += increment;
-
-      if (step >= steps) {
-        setDisplayValue(value);
-        clearInterval(timer);
-      } else {
-        setDisplayValue(`$${current.toFixed(1)} mil millones`);
-      }
-    }, duration / steps);
-
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isInView, value]);
-
-  return (
-    <div className="text-4xl sm:text-5xl md:text-6xl font-bold text-ocean-900">
-      {displayValue}
-    </div>
-  );
 }

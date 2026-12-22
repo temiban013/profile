@@ -4,7 +4,7 @@ export const servicesContentES: ServicesContent = {
   hero: {
     headline: "Tu Negocio Merece Más Que Solo una Página de Facebook",
     subheadline:
-      "7.5 millones de turistas visitaron Puerto Rico en 2024. El 91% usó Google para encontrar dónde comer. ¿Pueden encontrar tu negocio?",
+      "Los turistas buscan en Google dónde comer. ¿Pueden encontrar tu negocio?",
     cta: "Descubre Cómo Te Encuentran Los Turistas",
   },
   problem: {
@@ -13,7 +13,7 @@ export const servicesContentES: ServicesContent = {
       {
         title: "Los Turistas No Te Ven",
         description:
-          "Los visitantes buscan en Google, no en Facebook. 62% encuentran restaurantes por búsqueda web.",
+          "Los visitantes buscan en Google, no en Facebook.",
         icon: "eye-off",
       },
       {
@@ -29,10 +29,6 @@ export const servicesContentES: ServicesContent = {
         icon: "home-question",
       },
     ],
-    stat: {
-      value: "$4.6 mil millones",
-      label: "gastados en comida y bebida en PR en 2024",
-    },
   },
   solution: {
     title: "Una Presencia Web Que Trabaja Para Ti 24/7",
@@ -62,7 +58,7 @@ export const servicesContentES: ServicesContent = {
         price: 4500,
         features: [
           "Vende 24/7 en línea",
-          "Procesamiento de pagos (ATH Móvil, tarjetas)",
+          "Procesamiento de pagos (tarjeta y PayPal)",
           "Gestión de inventario",
           "Integraciones de envío",
         ],
@@ -186,7 +182,7 @@ export const servicesContentES: ServicesContent = {
           "6 meses de soporte",
         ],
         included: [
-          "Pagos ATH Móvil & tarjetas",
+          "Pagos con tarjeta y PayPal",
           "Gestión de inventario",
           "Envíos integrados",
         ],
@@ -194,32 +190,29 @@ export const servicesContentES: ServicesContent = {
     ],
     financing: "Ofrecemos planes de pago flexibles para negocios locales",
   },
-  testimonials: {
-    title: "Lo Que Dicen Mis Clientes",
+  results: {
+    title: "Resultados de Nuestros Proyectos",
     items: [
       {
         id: "papamin",
-        name: "Papamín Coffee",
-        business: "Cafetería Artesanal",
-        quote:
-          "Mario nos ayudó a llevar nuestro café más allá de Puerto Rico. Su experiencia en e-commerce fue invaluable.",
-        result: "Ventas en línea activas en 3 territorios",
+        name: "Café Papamín",
+        business: "Tienda de café en línea · San Sebastián",
+        result:
+          "Antes vendía por ATH Móvil y WhatsApp; hoy cobra con tarjeta y PayPal y envía a Puerto Rico, EE. UU. continental y Hawái/Alaska.",
       },
       {
         id: "pabellon",
-        name: "Pabellón de la Fama del Deporte",
-        business: "Museo Deportivo",
-        quote:
-          "Trabajar con Mario fue excepcional. Entendió nuestra visión y creó una plataforma que honra nuestros atletas con dignidad y profesionalismo.",
-        result: "Sistema completo de gestión de inmortales",
+        name: "Pabellón de la Fama del Deporte Humacaeño",
+        business: "Museo deportivo",
+        result:
+          "Museo digital con directorio de exaltados, tour virtual 360° y entrevistas en video.",
       },
       {
         id: "gespervis",
-        name: "Kelvin Pérez",
-        business: "Escuela Gespervis",
-        quote:
-          "Mario transformó nuestra presencia digital completamente. La plataforma que desarrolló nos permite gestionar estudiantes, publicar noticias, y comunicarnos con familias de manera profesional.",
-        result: "Portal educativo moderno y funcional",
+        name: "Gespervis",
+        business: "Educación en lenguaje de señas",
+        result:
+          "Plataforma de educación en lenguaje de señas, con salones virtuales en vivo y un validador de señas con IA.",
       },
     ],
   },
@@ -230,7 +223,7 @@ export const servicesContentES: ServicesContent = {
         id: "why-website",
         question: "¿Por qué necesito un sitio web si ya tengo Facebook?",
         answer:
-          "Facebook solo alcanza a locales que ya te siguen. Los turistas (7.5M+ al año) buscan en Google, no en Facebook. El 91% usa Google para encontrar restaurantes. Sin sitio web, pierdes miles de clientes potenciales.",
+          "Facebook solo alcanza a locales que ya te siguen. Los turistas buscan en Google, no en Facebook. Sin sitio web, pierdes clientes potenciales.",
       },
       {
         id: "timeline",
@@ -254,7 +247,7 @@ export const servicesContentES: ServicesContent = {
         id: "mobile",
         question: "¿Funciona en celulares?",
         answer:
-          "Absolutamente. El 85% de los turistas buscan en móvil. Todos mis sitios son mobile-first y se ven perfectos en cualquier dispositivo.",
+          "Absolutamente. Todos mis sitios son mobile-first y se ven perfectos en cualquier dispositivo.",
       },
       {
         id: "google",
@@ -288,7 +281,7 @@ export const servicesContentEN: ServicesContent = {
   hero: {
     headline: "Your Business Deserves More Than Just a Facebook Page",
     subheadline:
-      "7.5 million tourists visited Puerto Rico in 2024. 91% used Google to find where to eat. Can they find your business?",
+      "Tourists search Google to find where to eat. Can they find your business?",
     cta: "Discover How Tourists Find You",
   },
   problem: {
@@ -297,7 +290,7 @@ export const servicesContentEN: ServicesContent = {
       {
         title: "Tourists Can't See You",
         description:
-          "Visitors search on Google, not Facebook. 62% find restaurants through web search.",
+          "Visitors search on Google, not Facebook.",
         icon: "eye-off",
       },
       {
@@ -313,10 +306,6 @@ export const servicesContentEN: ServicesContent = {
         icon: "home-question",
       },
     ],
-    stat: {
-      value: "$4.6 billion",
-      label: "spent on food & beverage in PR in 2024",
-    },
   },
   solution: {
     title: "A Web Presence That Works For You 24/7",
@@ -346,7 +335,7 @@ export const servicesContentEN: ServicesContent = {
         price: 4500,
         features: [
           "Sell 24/7 online",
-          "Payment processing (ATH Móvil, cards)",
+          "Payment processing (cards and PayPal)",
           "Inventory management",
           "Shipping integrations",
         ],
@@ -470,7 +459,7 @@ export const servicesContentEN: ServicesContent = {
           "6 months support",
         ],
         included: [
-          "ATH Móvil & card payments",
+          "Card and PayPal payments",
           "Inventory management",
           "Integrated shipping",
         ],
@@ -478,32 +467,29 @@ export const servicesContentEN: ServicesContent = {
     ],
     financing: "We offer flexible payment plans for local businesses",
   },
-  testimonials: {
-    title: "What My Clients Say",
+  results: {
+    title: "Results From Our Projects",
     items: [
       {
         id: "papamin",
-        name: "Papamín Coffee",
-        business: "Artisanal Coffee Shop",
-        quote:
-          "Mario helped us take our coffee beyond Puerto Rico. His e-commerce expertise was invaluable.",
-        result: "Active online sales in 3 territories",
+        name: "Café Papamín",
+        business: "Online coffee store · San Sebastián",
+        result:
+          "It used to sell through ATH Móvil and WhatsApp; today it takes cards and PayPal and ships to Puerto Rico, the US mainland and Hawaii/Alaska.",
       },
       {
         id: "pabellon",
-        name: "Pabellón de la Fama del Deporte",
-        business: "Sports Museum",
-        quote:
-          "Working with Mario was exceptional. He understood our vision and created a platform that honors our athletes with dignity and professionalism.",
-        result: "Complete immortals management system",
+        name: "Pabellón de la Fama del Deporte Humacaeño",
+        business: "Sports museum",
+        result:
+          "Digital museum with a directory of inductees, a 360° virtual tour and video interviews.",
       },
       {
         id: "gespervis",
-        name: "Kelvin Pérez",
-        business: "Escuela Gespervis",
-        quote:
-          "Mario completely transformed our digital presence. The platform he developed allows us to manage students, publish news, and communicate with families professionally.",
-        result: "Modern and functional educational portal",
+        name: "Gespervis",
+        business: "Sign-language education",
+        result:
+          "Sign-language education platform with live virtual classrooms and an AI sign validator.",
       },
     ],
   },
@@ -514,7 +500,7 @@ export const servicesContentEN: ServicesContent = {
         id: "why-website",
         question: "Why do I need a website if I already have Facebook?",
         answer:
-          "Facebook only reaches locals who already follow you. Tourists (7.5M+ per year) search on Google, not Facebook. 91% use Google to find restaurants. Without a website, you're missing thousands of potential customers.",
+          "Facebook only reaches locals who already follow you. Tourists search on Google, not Facebook. Without a website, you're missing potential customers.",
       },
       {
         id: "timeline",
@@ -538,7 +524,7 @@ export const servicesContentEN: ServicesContent = {
         id: "mobile",
         question: "Does it work on mobile?",
         answer:
-          "Absolutely. 85% of tourists search on mobile. All my sites are mobile-first and look perfect on any device.",
+          "Absolutely. All my sites are mobile-first and look perfect on any device.",
       },
       {
         id: "google",

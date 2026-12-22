@@ -11,22 +11,10 @@ export function ComparisonTable() {
 
   const comparisonData = [
     {
-      feature: "Costo promedio",
-      agencies: "$10,000 - $25,000",
-      mario: "$2,500 - $8,000",
-      highlight: true,
-    },
-    {
       feature: "Tecnología",
       agencies: "WordPress genérico",
       mario: "Next.js moderno",
       highlight: false,
-    },
-    {
-      feature: "Velocidad de carga",
-      agencies: "3-5 segundos",
-      mario: "< 1 segundo",
-      highlight: true,
     },
     {
       feature: "Comunicación",
@@ -50,7 +38,6 @@ export function ComparisonTable() {
 
   const trustBadges = [
     { label: "25+ años", sublabel: "Experiencia en software" },
-    { label: "95+", sublabel: "Lighthouse Score" },
     { label: "Bilingüe", sublabel: "Español/Inglés" },
     { label: "Puerto Rico", sublabel: "Basado localmente" },
   ];
@@ -133,7 +120,7 @@ export function ComparisonTable() {
             Respaldado por Experiencia y Resultados
           </h3>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {trustBadges.map((badge, index) => (
               <motion.div
                 key={badge.label}

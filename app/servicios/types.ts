@@ -21,13 +21,12 @@ export interface PricingTier {
   included: string[];
 }
 
-export interface Testimonial {
+/** A factual project result in our own voice. Client quotes need a written record first. */
+export interface ProjectResult {
   id: string;
   name: string;
   business: string;
-  quote: string;
-  result?: string;
-  photo?: string;
+  result: string;
 }
 
 export interface FAQItem {
@@ -49,10 +48,6 @@ export interface ServicesContent {
       description: string;
       icon: string;
     }>;
-    stat: {
-      value: string;
-      label: string;
-    };
   };
   solution: {
     title: string;
@@ -69,9 +64,9 @@ export interface ServicesContent {
     tiers: PricingTier[];
     financing: string;
   };
-  testimonials: {
+  results: {
     title: string;
-    items: Testimonial[];
+    items: ProjectResult[];
   };
   faq: {
     title: string;

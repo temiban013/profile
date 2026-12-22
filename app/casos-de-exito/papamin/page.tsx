@@ -11,7 +11,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.nitainodigital
 export const metadata: Metadata = {
   title: "Caso de Éxito: Café Papamín — E-Commerce y SEO",
   description:
-    "Cómo Nitaíno Digital llevó a Café Papamín, marca de café de San Sebastián, de un sitio bilingüe a un e-commerce con motor de envíos inteligente: +124% de impresiones en Google en 6 meses y cotización automática a 3 zonas de EE.UU.",
+    "Cómo Nitaíno Digital llevó a Café Papamín, marca de café de San Sebastián, de un sitio bilingüe a un e-commerce con motor de envíos inteligente: +124% de impresiones en Google en 6 meses y cotización automática a 3 zonas de envío (Puerto Rico, EE. UU. continental y Hawái/Alaska).",
   alternates: {
     canonical: `${BASE_URL}/casos-de-exito/papamin`,
   },
@@ -56,9 +56,14 @@ const features = [
       "Un cron mensual verifica que las tarifas de envío no estén vencidas, y una sonda de salud de base de datos detecta interrupciones antes que los clientes.",
   },
   {
-    title: "Checkout con tarjeta, construido y endurecido",
+    title: "Pago con tarjeta, en producción",
     detail:
-      "Stripe Hosted Checkout con precios resueltos en el servidor, verificación de firmas de webhooks e idempotencia a prueba de reintentos — listo para activarse con la cuenta Stripe del cliente en la fase final. Hoy las órdenes fluyen por WhatsApp con la cotización ya calculada.",
+      "La tienda cobra con tarjeta por medio de Stripe desde el 30 de agosto de 2026, con precios resueltos en el servidor, verificación de firmas de webhooks e idempotencia a prueba de reintentos. Antes, los pedidos llegaban por ATH Móvil y WhatsApp.",
+  },
+  {
+    title: "PayPal como segundo método de pago",
+    detail:
+      "Desde el 4 de noviembre de 2026 el cliente también puede pagar con PayPal en la misma tienda.",
   },
   {
     title: "SEO bilingüe que paga",
@@ -73,6 +78,8 @@ const timeline = [
   { date: "Abril 2026", event: "Acuerdo de mantenimiento mensual con informes de rendimiento" },
   { date: "Mayo 2026", event: "Contrato de e-commerce: envíos, pagos y operación" },
   { date: "Junio 2026", event: "Motor de envíos en producción — mes récord: 715 impresiones en Google" },
+  { date: "30 agosto 2026", event: "Pago con tarjeta (Stripe) en producción" },
+  { date: "4 noviembre 2026", event: "PayPal en producción" },
 ];
 
 const techStack = [
@@ -81,6 +88,7 @@ const techStack = [
   "TypeScript",
   "Neon PostgreSQL",
   "Stripe",
+  "PayPal",
   "next-intl",
   "Tailwind CSS 4",
   "Vitest",

@@ -7,7 +7,7 @@ import { ServicesGrid } from "./components/services-grid";
 import { ComparisonTable } from "./components/comparison-table";
 import { PricingCards } from "./components/pricing-cards";
 import { ProcessTimeline } from "./components/process-timeline";
-import { TestimonialsCarousel } from "./components/testimonials-carousel";
+import { ResultsSection } from "./components/results-section";
 import { FoodIndustrySection } from "./components/food-industry-section";
 import { FAQAccordion } from "./components/faq-accordion";
 import { CTAForm } from "./components/cta-form";
@@ -37,7 +37,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Desarrollo Web para Negocios en Puerto Rico",
   description:
-    "Sitios web profesionales para restaurantes y negocios en Puerto Rico. 7.5M turistas buscan en Google. ¿Pueden encontrarte? Consulta gratis.",
+    "Sitios web profesionales para restaurantes y negocios en Puerto Rico. Los turistas buscan en Google. ¿Pueden encontrarte? Consulta gratis.",
   keywords: [
     "desarrollo web Puerto Rico",
     "sitio web restaurante",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tu Negocio Merece Más Que Solo Facebook | Nitaíno Digital",
     description:
-      "$4.6 mil millones gastados en comida en PR en 2024. Asegura que los turistas te encuentren.",
+      "Sitios web, tiendas en línea y menús digitales. Asegura que los turistas te encuentren.",
     type: "website",
     locale: "es_PR",
     url: "https://www.nitainodigital.com/servicios",
@@ -98,7 +98,7 @@ export default function ServicesPage() {
   const localBusinessSchema = {
     "@type": "LocalBusiness",
     name: "Nitaíno Digital",
-    image: "https://www.nitainodigital.com/logo.png",
+    image: "https://www.nitainodigital.com/nitaino-logo.png",
     description:
       "Desarrollo web profesional para negocios en Puerto Rico. Sitios web, e-commerce, menús digitales y optimización de Google Business.",
     url: "https://www.nitainodigital.com",
@@ -145,7 +145,7 @@ export default function ServicesPage() {
                   "@type": "Organization",
                   name: "Nitaíno Digital",
                   url: "https://www.nitainodigital.com",
-                  logo: "https://www.nitainodigital.com/logo.png",
+                  logo: "https://www.nitainodigital.com/nitaino-logo.png",
                   description:
                     "Desarrollo web profesional para negocios en Puerto Rico",
                   areaServed: "PR",
@@ -201,7 +201,7 @@ export default function ServicesPage() {
 
         {/* Phase 3 Components */}
         <ProcessTimeline />
-        <TestimonialsCarousel />
+        <ResultsSection />
         <FoodIndustrySection />
         <FAQAccordion />
 
